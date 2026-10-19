@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>change,shadow</title>
+    <style>
+        div{
+            width: 100px;
+            height: 50px;
+            border: 2px solid red;
+            margin: 100px;
+        }
+        #d1{
+            transform: rotate(0deg);
+        }
+        #d2{
+            transform: translate(100px,20px) scale(2,4)/*倍率*/;
+        }
+        #d3{
+            transform: translate(10px,20px);
+        }
+        #d4{
+            transform: skew(20deg,20deg);
+        }
+        #d5{
+            transform: rotate(225deg);
+        }
+        #d6{
+            transition: border-radius 1s,transform 1s;
+            border-radius: 10cm;
+            box-shadow: 20px 20px 20px red;
+        }
+        #d6:hover{
+            transform: skew(20deg,20deg);
+            background-color: aqua;
+            border-radius: 2cm;
+            
+        }
+        
+        #d8{
+            box-shadow: 0px 0px 100px 60px  red;/*第一個與第二個參數是xy第三個是陰影的透明度 第四個參數是擴散範圍*/
+            border-radius: 10000000000000px;
+            transform: rotate(90deg);
+            width:10cm ;
+        }
+        #d9{
+            font-size: 100px;
+            color: whitesmoke;
+            text-shadow: 0px 0px 1px  black;
+        }
+
+
+    </style>
+</head>
+<body>
+    
+    <div id="d1"></div>
+    <hr>
+    <div id="d2"></div>
+    <hr>
+    <div id="d3"></div>
+    <div id="d4"></div>
+    <div id="d5"></div>
+    <div id="d6"></div>
+    <div id="d7"></div>
+    <hr>
+    <div id="d8"></div>
+    <p id="d9">helllo</p>
+    
+</body>
+</html>
