@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>人物控制</title>
+    <style>
+        #map{
+            width:800px;
+            height:800px;
+            background-image: url("grass.jpg");
+            background-size: 20%;
+        }
+        @keyframes walk {
+            0% {background-position-x:-144px;}
+            100% {background-position-x:-288px;}
+        }
+        #role{
+            width: 48px;
+            height:72px;
+            background-image: url("sprite.png");
+            background-position-y:-288px ;
+            animation:walk 0.5s  infinite steps(3) paused ;
+            position:absolute;
+        }
+        .coin{
+            position:absolute;
+            width: 20px;
+            height: 20px;
+            background-color:gold ;
+            border-radius: 30%;
+            animation: rotate is linear infinite;
+
+        }
+        @keyframes rotate{
+            0%{transform:rotateX(0deg)};
+            100%{transform:rotateY(180deg)};
+        }
+
+    </style>
+    <script>
+        let role={x:0,y:0,direct:{ArrowUp:0,ArrowDown:0,ArrowLeft:0,ArrowRight:0}};
+        function move(){
+            if(role.direct.ArrowUp){
+                document.getElementById("role").style.backgroundPositionY="-504px";
+                role.y=Math.max(0, role.y -5);
+            }else if(role.direct.ArrowDown){
+                document.getElementById("role").style.backgroundPositionY="-288px";
+                 role.y=Math.min(800-72, role.y +5);
+            }
+             if(role.direct.ArrowLeft){
+                document.getElementById("role").style.backgroundPositionY="-360px";
+                 role.x=Math.max(0, role.x -5);
+            }else if(role.direct.ArrowRight){
+                document.getElementById("role").style.backgroundPositionY="-432px"; 
+                 role.x=Math.min(800-48, role.x +5);
+            }
+            document.getElementById("role").style.left=`${role.x}px`;
+            document.getElementById("role").style.top=`${role.y}px`;
+        }
+
+
+
+        
+        function mykeydown(ev) {
+            ev.preventDefault();
+            document.getElementById("role").style.animationPlayState="running";
+            if(ev.key=="ArrowUp"){
+                role.direct.ArrowUp=1;
+                document.getElementById("role").style.backgroundPositionY="-504px";
+                
+            }else if(ev.key=="ArrowDown"){
+                role.direct.ArrowDown=1;
+                document.getElementById("role").style.backgroundPositionY="-288px";
+                
+            }else if(ev.key=="ArrowLeft"){
+                role.direct.ArrowLeft=1;
+                document.getElementById("role").style.backgroundPositionY="-360px";
+                 
+            }else if(ev.key=="ArrowRight"){
+                role.direct.ArrowRight=1;
+                document.getElementById("role").style.backgroundPositionY="-432px"; 
+                
+            }
+            
+        }
+        function mykeyup(ev){
+            ev.preventDefault();
+            if(ev.key=="ArrowUp"){
+                role.direct.ArrowUp=0;
+                
+                
+            }else if(ev.key=="ArrowDown"){
+                role.direct.ArrowDown=0;
+                
+                
+            }else if(ev.key=="ArrowLeft"){
+                role.direct.ArrowLeft=0;
+                
+                 
+            }else if(ev.key=="ArrowRight"){
+                role.direct.ArrowRight=0;
+                 
+                
+            }
+            document.getElementById("role").style.animationPlayState="paused";
+        }
+        setInterval(move,100);
+        window.addEventListener("keydown",mykeydown);
+        window.addEventListener("keyup",mykeyup);
+    </script>
+</head>
+<body>
+    <div id="map">
+        <div class="coin" ></div>
+        <div id="role"></div>
+        
+    </div>
+    
+</body>    
+</html>
