@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <style>
+        #universe {
+            width: 800px;
+            height: 800px;
+            background: url(bg_stars.jpg);
+            animation: star_falls 2s linear infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        @keyframes star_falls {
+            0% {
+                background-position-y: 0px;
+            }
+            100% {
+                background-position-y: 216px;
+            }
+        }
+        #scoreBoard {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            color: white;
+            font-size: 24px;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            z-index: 10;
+        }
+        #ship {
+            width: 40px;
+            height: 60px;
+            background: url(ship.png);
+            background-size: 40px 60px;
+            position: absolute;
+            top: 740px;
+            left: 380px;
+        }
+        .bullet {
+            width: 4px;
+            height: 6px;
+            background-color: yellow;
+            position: absolute;
+            top: 734px;
+            left: 398px;
+            border-radius: 50%;
+        }
+        .ufo {
+            width: 60px;
+            height: 40px;
+            background: url(ufo.png);
+            background-size: 60px 40px;
+            position: absolute;
+        }
+    </style>
+    <script>
+        let ship;
+        let chargeStart = 0;
+        let chargeBall = null;
+        let score = 0;
+
+        function getElm(id) {
+            return document.getElementById(id);
+        }
+
+        function setPos(obj) {
+            obj.style.left = `${obj.pos.x}px`;
+            obj.style.top = `${obj.pos.y}px`;
+        }
+
+        function addScore(points) {
+            score += points;
+            getElm("scoreBoard").innerText = `Score: ${score}`;
+        }
+
+        function isCollide(a, b) {
+            return !(
+                a.pos.x + a.w < b.pos.x ||
+                a.pos.x > b.pos.x + b.w ||
+                a.pos.y + a.h < b.pos.y ||
+                a.pos.y > b.pos.y + b.h
+            );
+        }
+
+        function updateChargeBall() {
+            if (!chargeBall) return;
+            let duration = Date.now() - chargeStart;
+            let size = Math.min(450, 10 + Math.floor(duration / 4));
+            chargeBall.w = size;
+            chargeBall.h = size;
+            chargeBall.style.width = `${size}px`;
+            chargeBall.style.height = `${size}px`;
+            chargeBall.pos = {
+                x: ship.pos.x + 20 - size / 2,
+                y: ship.pos.y - size
+            };
+            setPos(chargeBall);
+        }
+
+        function ship_move() {
+            if (ship.direct.ArrowUp) {
+                ship.pos.y = Math.max(0, ship.pos.y - 5);
+            } else if (ship.direct.ArrowDown) {
+                ship.pos.y = Math.min(800 - 60, ship.pos.y + 5);
+            }
+            if (ship.direct.ArrowLeft) {
+                ship.pos.x = Math.max(0, ship.pos.x - 5);
+            } else if (ship.direct.ArrowRight) {
+                ship.pos.x = Math.min(800 - 40, ship.pos.x + 5);
+            }
+            setPos(ship);
+            updateChargeBall();
+        }
+
+        function bullet_move(b) {
+            b.pos.x += b.vx;
+            b.pos.y += b.vy;
+
+            let ufos = document.querySelectorAll(".ufo");
+            for (let u of ufos) {
+                if (u.pos && !b.hitList.includes(u) && isCollide(b, u)) {
+                    b.hitList.push(u);
+                    u.hp -= b.damage;
+
+                    if (u.hp <= 0) {
+                        clearInterval(u.timer);
+                        u.remove();
+                        addScore(u.points);
+                    } else {
+                        u.style.opacity = 0.4 + (u.hp / u.maxHp) * 0.6;
+                    }
+
+                    if (!b.pierce) {
+                        clearInterval(b.timer);
+                        b.remove();
+                        return;
+                    }
+                }
+            }
+
+            if (b.pierce) {
+                if (b.pos.y < -b.h) {
+                    clearInterval(b.timer);
+                    b.remove();
+                    return;
+                }
+            } else {
+                let hit = false;
+
+                if (b.pos.x <= 0 || b.pos.x >= 800 - b.w) {
+                    b.vx = -b.vx;
+                    hit = true;
+                }
+                if (b.pos.y <= 0 || b.pos.y >= 800 - b.h) {
+                    b.vy = -b.vy;
+                    hit = true;
+                }
+
+                if (hit) {
+                    b.bounce++;
+                    if (b.bounce >= 5) {
+                        clearInterval(b.timer);
+                        b.remove();
+                        return;
+                    }
+                }
+            }
+
+            setPos(b);
+        }
+
+        function shootNormal() {
+            let b = document.createElement("div");
+            b.className = "bullet";
+            b.hitList = [];
+
+            if (Math.random() < 0.25) {
+                b.w = 24;
+                b.h = 24;
+                b.style.width = `${b.w}px`;
+                b.style.height = `${b.h}px`;
+                b.style.backgroundColor = "orange";
+                b.style.boxShadow = "0 0 12px orange";
+                b.pos = {
+                    x: ship.pos.x + 20 - b.w / 2,
+                    y: ship.pos.y - b.h
+                };
+                b.pierce = true;
+                b.damage = 2;
+                b.vx = 0;
+                b.vy = -12;
+            } else {
+                b.w = 4;
+                b.h = 6;
+                b.pos = {
+                    x: ship.pos.x + 18,
+                    y: ship.pos.y - 6
+                };
+                b.pierce = false;
+                b.damage = 1;
+                b.vx = (Math.random() - 0.5) * 6;
+                b.vy = -8;
+                b.bounce = 0;
+            }
+
+            getElm("universe").appendChild(b);
+            setPos(b);
+            b.timer = setInterval(function() {
+                bullet_move(b);
+            }, 20);
+        }
+
+        function ufo_move(u) {
+            u.pos.x += u.vx;
+            u.pos.y += u.vy;
+
+            if (u.pos.x <= 0 || u.pos.x >= 800 - u.w) {
+                u.vx = -u.vx;
+            }
+
+            if (u.pos.y > 800) {
+                clearInterval(u.timer);
+                u.remove();
+                return;
+            }
+
+            setPos(u);
+        }
+
+        function spawnUfo() {
+            let u = document.createElement("div");
+            u.className = "ufo";
+
+            if (Math.random() < 0.2) {
+                u.w = 150;
+                u.h = 100;
+                u.style.width = `${u.w}px`;
+                u.style.height = `${u.h}px`;
+                u.style.backgroundSize = `${u.w}px ${u.h}px`;
+                u.hp = 3;
+                u.maxHp = 3;
+                u.points = 50;
+                u.vx = (Math.random() - 0.5) * 2;
+                u.vy = 1 + Math.random();
+            } else {
+                u.w = 60;
+                u.h = 40;
+                u.hp = 1;
+                u.maxHp = 1;
+                u.points = 10;
+                u.vx = (Math.random() - 0.5) * 4;
+                u.vy = 2 + Math.random() * 2;
+            }
+
+            u.pos = {
+                x: Math.floor(Math.random() * (800 - u.w)),
+                y: -u.h
+            };
+
+            getElm("universe").appendChild(u);
+            setPos(u);
+            u.timer = setInterval(function() {
+                ufo_move(u);
+            }, 20);
+        }
+
+        function mykeydown(ev) {
+            ev.preventDefault();
+            if (Object.keys(ship.direct).includes(ev.key)) {
+                ship.direct[ev.key] = 1;
+            } else if (ev.key == " " && chargeStart === 0) {
+                chargeStart = Date.now();
+                chargeBall = document.createElement("div");
+                chargeBall.className = "bullet";
+                chargeBall.style.backgroundColor = "cyan";
+                chargeBall.style.boxShadow = "0 0 20px cyan";
+                getElm("universe").appendChild(chargeBall);
+                updateChargeBall();
+            }
+        }
+
+        function mykeyup(ev) {
+            ev.preventDefault();
+            if (Object.keys(ship.direct).includes(ev.key)) {
+                ship.direct[ev.key] = 0;
+            } else if (ev.key == " " && chargeStart > 0) {
+                let duration = Date.now() - chargeStart;
+                chargeStart = 0;
+
+                if (duration >= 300 && chargeBall) {
+                    let b = chargeBall;
+                    chargeBall = null;
+                    b.hitList = [];
+                    b.pierce = true;
+                    b.damage = 5;
+                    b.vx = 0;
+                    b.vy = -12;
+                    b.timer = setInterval(function() {
+                        bullet_move(b);
+                    }, 20);
+                } else {
+                    if (chargeBall) {
+                        chargeBall.remove();
+                        chargeBall = null;
+                    }
+                    shootNormal();
+                }
+            }
+        }
+
+        function game_init() {
+            ship = getElm("ship");
+            ship.pos = {
+                x: 300,
+                y: 740
+            };
+            ship.direct = {
+                ArrowUp: 0,
+                ArrowDown: 0,
+                ArrowLeft: 0,
+                ArrowRight: 0
+            };
+            setInterval(ship_move, 20);
+            setInterval(spawnUfo, 1000);
+        }
+
+        window.addEventListener("keydown", mykeydown);
+        window.addEventListener("keyup", mykeyup);
+        window.addEventListener("load", game_init);
+    </script>
+</head>
+<body>
+    <div id="universe">
+        <div id="scoreBoard">Score: 0</div>
+        <div id="ship"></div>
+    </div>
+</body>
+
+
