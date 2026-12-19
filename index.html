@@ -1,24 +1,819 @@
-<html>
-    <head>
-        <title>108 05 杜承駿 510212</title>
-    </head>
-    <body>
-        <p>自我介紹</p>
-        <hr>
-        <ul>
-            <li><a href="10805.html" target="_blank">第一次上課</a></li>
-            <li><a href="10805 0914.html" target="_blank">0914標籤簡介二</a></li>
-            <li><a href="10805 0921.html">0921-css</a></li>
-            <li><a href="10805 1005.html">css容器設定</a></li>
-            <li><a href="10805 1012.html">animation</a></li>
-            <li><a href="10805 1019-1.html">position</a></li>
-            <li><a href="10805 1019-2.html">change,shadow</a></li>
-            <li><a href="10805 1102.html">javascrip輸出輸入</a></li>
-            <li><a href="10805 1116.html">計時器與亂數</a></li>
-            <li><a href="10805 1123.html">圓點數</a></li>
-            <li><a href="10805 1130.html">圓點數</a></li>
-            <li><a href="10805 1207.html">人物</a></li>
-            <li><a href="10805 1214.html">ufo game</a></li>
-        </ul>
-    </body>
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>學科圖解</title>
+<meta name="claude:search" content="給學生用的物理與數學公式頁面。從清單選一條公式，會顯示排版好的算式、示意圖（受力圖、拋物線、單位圓等），以及每個專有符號旁一根分支的一句話註解。可依科目與難易度篩選，也能自己輸入 LaTeX 公式與符號說明。類似公式小抄或公式字典。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef3f7;--panel:#fff;--ink:#1b2a41;--mut:#5b6b7e;--grid:#d6e1ea;--pen:#c4302b;--ok:#1f7a6d;--mid:#9a6412;--line:#b9c8d6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a22;--panel:#1a242e;--ink:#e6edf3;--mut:#9fb0c1;--grid:#243240;--pen:#ff8f80;--ok:#5fd0bd;--mid:#e3b25c;--line:#3a4b5b}}
+:root[data-theme="dark"]{--bg:#121a22;--panel:#1a242e;--ink:#e6edf3;--mut:#9fb0c1;--grid:#243240;--pen:#ff8f80;--ok:#5fd0bd;--mid:#e3b25c;--line:#3a4b5b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+header,main{max-width:1060px;margin:0 auto;padding:0 16px}
+header{padding-top:28px;padding-bottom:14px}
+h1{font-size:1.7rem;margin:0 0 4px;letter-spacing:.02em}
+.sub{margin:0;color:var(--mut)}
+main{display:grid;grid-template-columns:320px 1fr;gap:16px;padding-bottom:40px;align-items:start}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+.box{background:var(--panel);border:1.5px solid var(--line);border-radius:6px;padding:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chips b{font-weight:600;color:var(--mut);font-size:.85rem;width:100%}
+.chip{font:inherit;font-size:.9rem;padding:3px 12px;border:1.5px solid var(--line);border-radius:99px;background:none;color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;font:inherit;padding:9px 10px;margin-top:6px;border:1.5px solid var(--line);border-radius:5px;background:none;color:var(--ink);cursor:pointer}
+.item[aria-current="true"]{border-color:var(--pen);box-shadow:inset 4px 0 0 var(--pen)}
+button:focus-visible,summary:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.lv{font-style:normal;font-size:.8rem;white-space:nowrap}
+.lv.ok{color:var(--ok)}.lv.mid{color:var(--mid)}.lv.hard{color:var(--pen);font-weight:700}
+.mut{color:var(--mut)}
+h2{font-size:1.35rem;margin:0 0 6px}
+.fm{font-size:1.25rem;padding:14px 4px;overflow-x:auto;text-align:center;border-top:1.5px dashed var(--line);border-bottom:1.5px dashed var(--line);margin:10px 0}
+figure{margin:14px 0 0}
+svg{width:100%;max-width:460px;height:auto;display:block;margin:0 auto}
+.f{stroke:var(--pen);stroke-width:2.6;fill:none}.s{stroke:var(--ink);stroke-width:1.6;fill:none}
+.b{fill:var(--grid);stroke:var(--ink);stroke-width:1.6}.c{fill:none;stroke:var(--ink);stroke-width:2}
+.ar{fill:var(--pen);opacity:.22;stroke:none}.t{fill:var(--ink);font:italic 16px Georgia,"Times New Roman",serif}
+h3{font-size:1rem;margin:20px 0 4px}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-top:14px}
+.tab{font:inherit;padding:8px 16px;border:2px solid transparent;border-bottom:0;border-radius:6px 6px 0 0;background:none;color:var(--mut);cursor:pointer;margin-bottom:-2px}
+.tab[aria-selected="true"]{color:var(--ink);font-weight:700;background:var(--panel);border-color:var(--line);border-bottom:2px solid var(--panel)}
+.tab:focus-visible{outline:3px solid var(--pen);outline-offset:-3px}
+a:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.use.go{display:block;color:inherit;text-decoration:none}
+.use.go:hover{background:var(--bg)}
+.use.go b{color:var(--pen)}
+.back{display:inline-block;margin:0 12px 8px 0;color:var(--pen)}
+button.back{font:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+label{display:flex;justify-content:space-between}
+label b{color:var(--ink)}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--pen)}
+#ro{min-height:3.2em;margin:10px 0}
+[hidden]{display:none!important}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 40px}
+.subjects{max-width:1060px;margin:0 auto;padding:8px 16px 40px}
+.subject-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+.subject-card{display:block;padding:22px;background:var(--panel);border:1.5px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
+.subject-card:hover{border-color:var(--pen);transform:translateY(-2px)}
+.subject-card h2{font-size:1.4rem;margin:0 0 8px}
+.subject-card p{margin:0;color:var(--mut)}
+.subject-card .subject-tag{display:inline-block;margin-top:14px;padding:3px 10px;border:1px solid var(--line);border-radius:99px;font-size:.82rem;color:var(--mut)}
+.subject-back{display:inline-block;margin:0 0 10px;color:var(--pen)}
+.humanities-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.humanities-item{padding:14px;background:var(--bg);border:1px solid var(--line);border-radius:6px}
+
+.note{display:block;padding:14px 16px;margin-bottom:16px;background:var(--panel);border:2px solid var(--pen);border-radius:6px;color:var(--ink);text-decoration:none}
+.note b{display:block;color:var(--pen);font-size:1.05rem}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:12px}
+.zone{display:block;padding:16px;background:var(--panel);border:1.5px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none}
+.zone:hover{border-color:var(--pen)}
+.zone h2{margin:0 0 6px}
+.zone p{margin:0 0 6px}
+.cnt{color:var(--mut);font-size:.9rem}
+.tw{overflow-x:auto;background:var(--panel);border:1.5px solid var(--line);border-radius:6px;margin-top:8px}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:600;white-space:nowrap}
+td a{color:var(--pen)}
+.use{padding:10px 0;border-bottom:1.5px dashed var(--line)}
+.use b{display:block}
+.sym{display:flex;align-items:center;gap:8px;padding:6px 0}
+.sym .s1{flex:0 0 74px;text-align:right;font-size:1.1rem}
+.sym .br{flex:0 0 34px;border-top:2px solid var(--pen);position:relative}
+.sym .br::after{content:"";position:absolute;right:-2px;top:-5px;width:8px;height:8px;border-radius:50%;background:var(--pen)}
+.sym .d{flex:1}
+details{margin-top:14px;border-top:1.5px dashed var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:600}
+label{display:block;font-size:.88rem;color:var(--mut);margin:10px 0 3px}
+input,textarea{width:100%;font:inherit;padding:7px 9px;border:1.5px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink)}
+textarea{min-height:64px;resize:vertical}
+.add{margin-top:10px;font:inherit;padding:7px 14px;border:0;border-radius:5px;background:var(--ink);color:var(--panel);cursor:pointer}
+#pv{min-height:44px;overflow-x:auto;text-align:center}
+
+/* 互動動畫：依主題呈現不同場景，並強化圖形、控制與數值的層次 */
+.demo-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 12px}
+.demo-kicker{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:1px solid var(--scene-accent,var(--pen));border-radius:99px;color:var(--scene-accent,var(--pen));font-size:.82rem;font-weight:700}
+.demo-lead{margin:6px 0 0;color:var(--mut);font-size:.93rem}
+.demo-stage{--scene-accent:var(--pen);position:relative;overflow:hidden;margin:12px 0;padding:12px;border:1.5px solid var(--line);border-radius:12px;background-color:var(--panel);background-image:linear-gradient(color-mix(in srgb,var(--scene-accent) 10%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--scene-accent) 10%,transparent) 1px,transparent 1px);background-size:20px 20px}
+.demo-stage:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--scene-accent)}
+.demo-stage svg{position:relative;width:100%;max-width:none;height:auto;aspect-ratio:320/190;display:block;margin:0 auto}
+.demo-stage .f{stroke:var(--scene-accent);stroke-width:3.1}.demo-stage .c{stroke:var(--scene-accent);stroke-width:2.8}
+.demo-stage .b{fill:color-mix(in srgb,var(--scene-accent) 13%,var(--panel));stroke:var(--ink);stroke-width:1.8}
+.demo-stage .t{font-size:15px;font-weight:600}
+.demo-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}
+.demo-control{padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
+.demo-control label{display:flex;justify-content:space-between;gap:8px;margin:0 0 5px;color:var(--ink);font-size:.88rem}
+.demo-control label b{color:var(--scene-accent,var(--pen));font-variant-numeric:tabular-nums}
+.demo-control input[type=range]{margin:5px 0 0}
+.demo-readout{padding:12px 14px;border-left:4px solid var(--scene-accent,var(--pen));border-radius:5px;background:var(--bg);line-height:1.7}
+.demo-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.demo-play{padding:7px 18px;border:0;border-radius:99px;background:var(--scene-accent,var(--pen));color:white;font:inherit;font-weight:700;cursor:pointer}
+.demo-play:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.demo-hint{color:var(--mut);font-size:.82rem}
+.demo-stage[data-scene="push"]{--scene-accent:#2878b8}.demo-stage[data-scene="elev"]{--scene-accent:#8a5cc2}.demo-stage[data-scene="brake"]{--scene-accent:#c45a35}.demo-stage[data-scene="incline"]{--scene-accent:#b07825}.demo-stage[data-scene="proj"]{--scene-accent:#24856f}.demo-stage[data-scene="spring"]{--scene-accent:#bd4f87}.demo-stage[data-scene="pend"]{--scene-accent:#4778b8}.demo-stage[data-scene="unit"]{--scene-accent:#168b9b}.demo-stage[data-scene="quad"]{--scene-accent:#7955ad}.demo-stage[data-scene="deriv"]{--scene-accent:#267d69}.demo-stage[data-scene="integ"]{--scene-accent:#bd7830}.demo-stage[data-scene="pyth"]{--scene-accent:#587b3e}
+@media(max-width:520px){.demo-stage{padding:6px}.demo-controls{grid-template-columns:1fr}.demo-head{display:block}}
+
+.demo-speed{display:inline-flex;gap:6px;align-items:center;justify-content:flex-start}.demo-speed select{font:inherit;padding:4px 8px;border:1.5px solid var(--line);border-radius:5px;background:var(--panel);color:var(--ink)}
+.astro-map{max-width:440px;margin:8px auto}.astro-map svg{width:100%;height:auto;display:block;border-radius:50%;background:radial-gradient(circle at center,var(--panel),var(--bg));cursor:pointer}
+.pl-btns{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.acards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.acard{background:var(--panel);border:1.5px solid var(--line);border-radius:6px;padding:12px 14px}.acard p{margin:4px 0 0}.acard b{color:var(--pen)}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'}}</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<header>
+<h1>學科圖解</h1>
+<p class="sub">整理不同學科的知識、公式與圖解。</p>
+<a class='back' href='#subjects' id='hm' hidden>← 回學科首頁</a>
+<button class='back' type='button' id='prev' hidden>← 回到上一頁</button>
+</header>
+<section id="subjects" class="subjects">
+<h2>選擇學科</h2>
+<p class="mut">先選擇想進入的學科，之後可以繼續擴充各科內容。</p>
+<div class="subject-grid">
+<a class="subject-card" href="#home">
+<h2>理科</h2>
+<p>物理、數學公式、符號說明、示意圖與互動模擬。</p>
+<span class="subject-tag">進入原有理科公式圖解</span>
+</a>
+<a class="subject-card" href="#humanities">
+<h2>文科</h2>
+<p>國文、英文、歷史、地理與公民等學科內容。</p>
+<span class="subject-tag">文科分類入口</span>
+</a>
+<a class="subject-card" href="#astro">
+<h2>天體</h2>
+<p>太陽系組成、基本概念與天文動畫。</p>
+<span class="subject-tag">行星運動・月相・四季</span>
+</a>
+</div>
+</section>
+<section id="humanities" class="wrap" hidden>
+<a class="subject-back" href="#subjects">← 回學科首頁</a>
+<h2>文科</h2>
+<p class="mut">文科分類先建立入口，詳細內容可以之後逐科加入。</p>
+<div class="humanities-list">
+<div class="humanities-item"><b>國文</b><p class="mut">課文、文言文、修辭與文學整理</p></div>
+<div class="humanities-item"><b>英文</b><p class="mut">單字、文法與閱讀整理</p></div>
+<div class="humanities-item"><b>歷史</b><p class="mut">時代脈絡、事件與人物整理</p></div>
+<div class="humanities-item"><b>地理</b><p class="mut">地形、氣候、區域與地圖整理</p></div>
+<div class="humanities-item"><b>公民</b><p class="mut">法律、政治、經濟與社會整理</p></div>
+</div>
+</section>
+<section id='astro' class='wrap' hidden>
+<a class='subject-back' href='#subjects'>← 回學科首頁</a>
+<h2>天體專區</h2>
+<p class='mut'>先看太陽系的全貌，再用動畫了解行星怎麼運動。點選地圖上的天體（或下方按鈕）可以看介紹。</p>
+<div class='astro-map'><svg id='amap' viewBox='0 0 360 360' role='img' aria-label='太陽系軌道示意圖，軌道間距為示意，非等比例'></svg></div>
+<label for='asp'>時間速度：<b id='asv'></b></label><input id='asp' type='range' min='0' max='3' step='1' value='1'>
+<p class='mut'>軌道間距經過壓縮，行星大小也只是示意；但公轉快慢是依實際週期比例，可以看出離太陽越近轉得越快。</p>
+<div id='apb' class='pl-btns'></div>
+<div class='acard' id='ainfo' aria-live='polite'></div>
+<h3>基本概念</h3>
+<div class='acards' id='acon'></div>
+<h3>天文動畫</h3>
+<div class='zones' id='aanim'></div>
+<h3>地球科學 × 地理：地球系統</h3><p class='mut'>此區整合地科的大氣與天氣原理，以及地理的全球氣候與環流概念；行星風系的完整區域分布另歸入地理。</p>
+<div class='zones' id='aweather'></div>
+</section>
+<section id='home' class='wrap' hidden>
+<a class='note' href='#table'><b>如果你只是想要找公式，點這裡</b>公式一覽表：所有公式列在同一張表，可以搜尋，也能直接點進去看圖和動畫</a>
+<p class='mut'>想慢慢學？依你的年級選一個區域，每個區域都有自己的公式和難易度。</p>
+<div class='zones' id='zones'></div>
+</section>
+<section id='tbl' class='wrap' hidden>
+<h2>公式一覽表</h2>
+<label for='qs'>搜尋公式名稱</label><input id='qs' placeholder='例如：牛頓第二運動定律'>
+<div class='tw'><table id='tt'></table></div>
+</section>
+<main>
+<aside class="box">
+<div class="chips" id="cs"></div>
+<div class="chips" id="cl"></div>
+<div class="chips" id="cg"></div>
+<div id="list"></div>
+<details>
+<summary>加入我自己的公式</summary>
+<label for="nm">公式名稱</label><input id="nm" placeholder="例如：重力位能">
+<label for="tx">公式（LaTeX 寫法）</label><textarea id="tx" placeholder="U=mgh"></textarea>
+<div id="pv" aria-live="polite"></div>
+<label for="sy">符號說明（每行一個，符號|說明）</label><textarea id="sy" placeholder="U|重力位能，單位焦耳（J）&#10;h|物體離基準面的高度"></textarea>
+<label for="uw">用在哪裡（每行一項，場景|說明）</label><textarea id="uw" placeholder="建築工程|算樓板能承受多少重量&#10;運動|估算跳高的高度"></textarea>
+<button class="add" id="add" type="button">加入清單</button>
+</details>
+</aside>
+<section class="box" id="detail" aria-live="polite"></section>
+</main>
+<script>
+const r=String.raw;
+const W=b=>`<svg viewBox="0 0 320 190" role="img" aria-label="公式示意圖"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" style="fill:var(--pen)"/></marker></defs>${b}</svg>`;
+const A=(a,b,c,d,t,x,y)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" class="f" marker-end="url(#ar)"/><text x="${x}" y="${y}" class="t">${t}</text>`;
+const L=(a,b,c,d)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" class="s"/>`;
+const T=(t,x,y)=>`<text x="${x}" y="${y}" class="t">${t}</text>`;
+const pts=(f,a,b,s)=>{let o=[];for(let x=a;x<=b+1e-9;x+=s)o.push(f(x).map(v=>v.toFixed(1)).join(','));return o.join(' ')};
+const G={
+newton:W(L(20,145,300,145)+`<rect x="125" y="95" width="70" height="50" class="b"/>`+A(160,95,160,36,'N',168,48)+A(160,120,160,178,'mg',168,172)+A(195,120,272,120,'F',278,125)),
+incline:W(`<polygon points="30,160 250,160 250,40" class="b"/><path d="M70,160A40,40 0 0 0 65.1,140.8" class="s"/>`+T('θ',78,153)+A(133,87,133,150,'mg',139,146)+`<g transform="translate(140,100) rotate(-28.6)"><rect x="-20" y="-30" width="40" height="30" class="b"/>${A(0,-15,0,-72,'N',7,-66)}${A(20,-15,70,-15,'f',60,-22)}</g>`),
+proj:W(L(20,160,300,160)+`<polyline points="${pts(t=>[30+260*t,160-400*t*(1-t)],0,1,.02)}" class="c" style="stroke-dasharray:5 4"/>`+A(30,160,58,120,'v₀',62,118)+`<path d="M62,160A32,32 0 0 0 56,141" class="s"/>`+T('θ',70,154)+L(30,174,290,174)+T('R',154,188)),
+pyth:W(`<polygon points="60,150 240,150 60,50" class="b"/><path d="M60,134h16v16" class="s"/>`+T('a',40,108)+T('b',146,172)+T('c',158,88)),
+quad:W(L(20,100,300,100)+L(100,10,100,185)+`<polyline points="${pts(x=>[100+32*x,100-18*(x*x-2*x-3)],-2.2,4.2,.1)}" class="c"/><circle cx="68" cy="100" r="4.5" style="fill:var(--pen)"/><circle cx="196" cy="100" r="4.5" style="fill:var(--pen)"/>`+T('x₁',54,92)+T('x₂',202,92)),
+circ:W(L(70,95,250,95)+L(160,15,160,175)+`<circle cx="160" cy="95" r="75" class="s"/><line x1="160" y1="95" x2="221.4" y2="52" class="c"/>`+A(221.4,95,221.4,54,'sinθ',228,80)+A(160,108,221,108,'cosθ',168,126)+T('1',180,66)+T('θ',186,90)),
+integ:W(L(30,160,300,160)+L(30,160,30,15)+`<polygon class="ar" points="${pts(t=>[30+240*t,160-120*t*t],.3,.9,.02)} ${30+240*.9},160 ${30+240*.3},160"/><polyline points="${pts(t=>[30+240*t,160-120*t*t],0,1,.02)}" class="c"/>`+L(102,160,102,160)+T('a',99,178)+T('b',243,178)+T('f(x)',250,60)+T('面積',142,148))
+};
+const D=[
+{id:'newton',subj:'物理',lv:'基礎',name:'牛頓第二運動定律',tex:r`F=ma`,g:'newton',sym:[[r`F`,'物體受到的合力，單位牛頓（N）'],[r`m`,'物體的質量，單位公斤（kg）'],[r`a`,'物體的加速度，單位 m/s²']]},
+{id:'fric',subj:'物理',lv:'中等',name:'斜面上的摩擦力',tex:r`f=\mu N=\mu mg\cos\theta`,g:'incline',sym:[[r`f`,'摩擦力，方向與物體滑動的方向相反'],[r`\mu`,'摩擦係數，沒有單位，表面越粗糙越大'],[r`N`,'正向力，斜面推物體的力，垂直於斜面'],[r`\theta`,'斜面與水平面的夾角'],[r`g`,'重力加速度，約 9.8 m/s²']]},
+{id:'ek',subj:'物理',lv:'基礎',name:'動能',tex:r`E_k=\frac{1}{2}mv^2`,sym:[[r`E_k`,'動能，運動中的物體帶有的能量，單位焦耳（J）'],[r`m`,'物體的質量'],[r`v`,'物體的速率，式子裡要平方']]},
+{id:'proj',subj:'物理',lv:'困難',name:'斜拋的水平射程',tex:r`R=\frac{v_0^2\sin 2\theta}{g}`,g:'proj',sym:[[r`R`,'水平射程，落地點離出發點的水平距離'],[r`v_0`,'出發時的速率'],[r`\theta`,'出發方向與水平面的夾角'],[r`g`,'重力加速度，約 9.8 m/s²']]},
+{id:'pyth',subj:'數學',lv:'基礎',name:'畢氏定理',tex:r`a^2+b^2=c^2`,g:'pyth',sym:[[r`a,\ b`,'直角三角形夾直角的兩個邊'],[r`c`,'斜邊，直角對面最長的邊']]},
+{id:'quad',subj:'數學',lv:'中等',name:'一元二次公式解',tex:r`x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}`,g:'quad',sym:[[r`x`,'方程式 ax²+bx+c=0 的解，也就是拋物線與 x 軸相交的點'],[r`\pm`,'正負號，取加、取減各得一個解'],[r`b^2-4ac`,'判別式，大於 0 有兩解，等於 0 有一解，小於 0 沒有實數解'],[r`a,\ b,\ c`,'方程式的係數']]},
+{id:'circ',subj:'數學',lv:'中等',name:'三角函數平方關係',tex:r`\sin^2\theta+\cos^2\theta=1`,g:'circ',sym:[[r`\theta`,'角度，從 x 軸正向逆時針量起'],[r`\sin\theta`,'單位圓上那一點的高度'],[r`\cos\theta`,'單位圓上那一點離 y 軸的水平距離']]},
+{id:'sum',subj:'數學',lv:'中等',name:'等差級數和',tex:r`S_n=\sum_{k=1}^{n}a_k=\frac{n(a_1+a_n)}{2}`,sym:[[r`\sum`,'加總符號，把 k 從 1 到 n 的 a_k 全部加起來'],[r`S_n`,'前 n 項的總和'],[r`a_1,\ a_n`,'第一項與第 n 項'],[r`n`,'項數']]},
+{id:'integ',subj:'數學',lv:'困難',name:'定積分',tex:r`\int_a^b f(x)\,dx`,g:'integ',sym:[[r`\int`,'積分號，把許多細長條的面積加起來'],[r`a,\ b`,'從 a 算到 b，下限與上限'],[r`f(x)`,'曲線在 x 位置的高度'],[r`dx`,'每一條細長條的寬度，極窄']]},
+{id:'deriv',subj:'數學',lv:'困難',name:'導數的定義',tex:r`f'(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}`,sym:[[r`f'(x)`,'函數在 x 的瞬間變化率，也就是切線斜率'],[r`\lim`,'極限，看它越來越接近什麼值'],[r`h`,'x 往旁邊移動的一小段'],[r`h\to 0`,'讓 h 越來越小，趨近於 0']]},
+{id:'vel',subj:'物理',lv:'基礎',name:'等加速度運動的速度',tex:r`v=v_0+at`,sym:[[r`v`,'經過時間 t 之後的速度'],[r`v_0`,'一開始的速度'],[r`a`,'加速度，每秒速度改變多少'],[r`t`,'經過的時間']],use:[['汽車加速','算車子起步後幾秒會開到多快'],['自由落體','物體落下 t 秒後的速度，a 就是 g'],['煞車','a 取負值，算出多久會停下來']]},
+{id:'disp',subj:'物理',lv:'中等',name:'等加速度運動的位移',tex:r`s=v_0t+\frac{1}{2}at^2`,sym:[[r`s`,'位移，物體實際走了多遠'],[r`v_0`,'一開始的速度'],[r`a`,'加速度'],[r`t`,'經過的時間']],use:[['飛機起飛','算飛機要在跑道上跑多遠才能起飛'],['自由落體','算物體從高處落下 t 秒落了多高'],['煤車距離','估算車子從開始煞車到停下的距離']]},
+{id:'wt',subj:'物理',lv:'基礎',name:'重力',tex:r`W=mg`,sym:[[r`W`,'重力（重量），單位牛頓 N'],[r`m`,'質量，單位公斤 kg'],[r`g`,'重力加速度，地球上約 9.8 m/s²']],use:[['秤重與體重計','體重計量的其實是重力，再換算成公斤'],['月球上的重量','月球 g 約是地球的六分之一，同樣的質量重量變很小'],['結構設計','算梨、橋、起重機要承受多少重量']]},
+{id:'work',subj:'物理',lv:'中等',name:'功',tex:r`W=Fd\cos\theta`,sym:[[r`W`,'功，力對物體做的功，單位焦耳 J'],[r`F`,'力的大小'],[r`d`,'物體移動的距離'],[r`\theta`,'力與移動方向的夾角']],use:[['推車與搬運','算推走一段路要花多少功'],['起重機','吹起重物所需要的能量'],['提著袋子水平走','力與移動垂直時 θ = 90°，功是 0']]},
+{id:'pe',subj:'物理',lv:'基礎',name:'重力位能',tex:r`U=mgh`,sym:[[r`U`,'重力位能，單位焦耳 J'],[r`m`,'質量'],[r`g`,'重力加速度'],[r`h`,'物體高出基準面的高度']],use:[['水庫發電','水從高處流下來，位能變成動能再轉成電'],['雲霄飛車','最高點的位能決定之後能衝多快'],['跳高與撕賽','估算選手跳到最高點所需的能量']]},
+{id:'ohm',subj:'物理',lv:'基礎',name:'歐姆定律',tex:r`V=IR`,sym:[[r`V`,'電壓，單位伏特 V'],[r`I`,'電流，單位安培 A'],[r`R`,'電阻，單位歐姆 Ω']],use:[['電路設計','選合適的電阻，讓電流不要太大'],['LED 限流電阻','算需要串聯多大的電阻才不會燒壞'],['檢修家電','量電壓和電流，反算電阻是否異常']]},
+{id:'pow',subj:'物理',lv:'中等',name:'電功率',tex:r`P=VI`,sym:[[r`P`,'電功率，每秒用掉的電能，單位瓦特 W'],[r`V`,'電壓'],[r`I`,'電流']],use:[['家電耗電與電費','瓦數×使用時間就是用電量'],['插座與保險絲','多個電器同時用，總電流不能超過上限'],['充電器','碼數從電壓和電流算出充電瓦數']]},
+{id:'dens',subj:'物理',lv:'基礎',name:'密度',tex:r`\rho=\frac{m}{V}`,sym:[[r`\rho`,'密度，單位體積的質量，單位 g/cm³'],[r`m`,'質量'],[r`V`,'體積']],use:[['判斷浮沉','密度比水小會浮，比水大會沉'],['鑑別材料','量質量和體積，查密度就能知道是什麼金屬'],['船舶設計','算船身要排開多少水才能浮起來']]},
+{id:'pres',subj:'物理',lv:'基礎',name:'壓力',tex:r`P=\frac{F}{A}`,sym:[[r`P`,'壓力，單位面積受到的力，單位帕 Pa'],[r`F`,'垂直施加在表面的力'],[r`A`,'受力的面積']],use:[['釘頭、刀子','面積很小，壓力很大，所以容易刺入'],['雪靴、坦克履帶','加大面積，讓壓力變小，不會陷進去'],['輪胎氣壓','氣壓和接觸面積一起決定車重分到每個輪胎的力']]},
+{id:'hooke',subj:'物理',lv:'中等',name:'虎克定律',tex:r`F=-kx`,sym:[[r`F`,'彈簧的彈力'],[r`k`,'彈力常數，彈簧越硬越大，單位 N/m'],[r`x`,'彈簧被拉長或壓縮的長度'],[r`-`,'負號，彈力的方向和拉伸方向相反']],use:[['彈簧秤','用彈簧伸長的長度讀出重量'],['汽車避震器','彈簧帶走彈跳，讓乘坐較舒服'],['彈跳床','下壓越多，彈力越大，把人彈得越高']]},
+{id:'grav',subj:'物理',lv:'困難',name:'萬有引力',tex:r`F=G\frac{m_1m_2}{r^2}`,sym:[[r`F`,'兩個物體之間的引力'],[r`G`,'萬有引力常數，約 6.67×10⁻¹¹ N·m²/kg²'],[r`m_1,\ m_2`,'兩個物體各自的質量'],[r`r`,'兩物體中心的距離，式子裡要平方']],use:[['衣星軌道','算衣星要用多快的速度繞地球才不掉下來'],['潮汐','月球和太陽對海水的引力造成漲退潮'],['太空任務','計算飛船到其他星球的軌道']]},
+{id:'pend',subj:'物理',lv:'困難',name:'單擺的週期',tex:r`T=2\pi\sqrt{\frac{L}{g}}`,sym:[[r`T`,'週期，擺一次來回需要的時間，單位秒'],[r`L`,'擺繩的長度'],[r`g`,'重力加速度'],[r`\pi`,'圓周率，約 3.14']],use:[['擺鐘','調整擺錘的長度來調準時間'],['測量重力加速度','量 L 和 T，反算出 g'],['遠樂設施','施的週期只和繩長有關，和坐的人重量無關']]},
+{id:'circle',subj:'數學',lv:'基礎',name:'圓面積與圓周',tex:r`A=\pi r^2,\quad C=2\pi r`,sym:[[r`A`,'圓的面積'],[r`C`,'圓周，圓一圈的長度'],[r`r`,'半徑，圓心到圓上的距離'],[r`\pi`,'圓周率，約 3.14']],use:[['比較披薩大小','半徑加倍，面積變四倍'],['水管截面積','算水管一秒鐘能通過多少水'],['輪子轉一圈','輪子轉一圈走的距離就是圓周']]},
+{id:'square',subj:'數學',lv:'基礎',name:'完全平方公式',tex:r`(a+b)^2=a^2+2ab+b^2`,sym:[[r`a,\ b`,'任意兩個數或代數式'],[r`2ab`,'中間項，很容易漏掉，要記得乘 2']],use:[['心算','例如 102² = (100+2)²'],['因式分解','把三項式整理成一個平方'],['化簡代數式','展開或合併後很多項會抵消']]},
+{id:'slope',subj:'數學',lv:'基礎',name:'斜率',tex:r`m=\frac{y_2-y_1}{x_2-x_1}`,sym:[[r`m`,'斜率，直線有多陡'],[r`(x_1,y_1),\ (x_2,y_2)`,'直線上的兩個點'],[r`y_2-y_1`,'垂直方向上升的距離'],[r`x_2-x_1`,'水平方向走的距離']],use:[['坡道與屋頂','表示坡度陡不陡'],['速度-時間圖','斜率就是加速度'],['走勢線','看資料是往上還是往下，變化有多快']]},
+{id:'dist',subj:'數學',lv:'中等',name:'兩點距離',tex:r`d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}`,sym:[[r`d`,'兩點之間的直線距離'],[r`(x_1,y_1),\ (x_2,y_2)`,'兩個點的座標'],[r`\sqrt{\ }`,'根號，把平方後的總和開回來']],use:[['地圖直線距離','算兩個地點的直線距離'],['遊戲碰撞判定','判斷兩個角色是不是碰到'],['螢幕座標','算縮放手勢時兩指間的距離']]},
+{id:'log',subj:'數學',lv:'中等',name:'對數的乘法規則',tex:r`\log_a(xy)=\log_a x+\log_a y`,sym:[[r`\log_a`,'以 a 為底的對數，問「a 的幾次方等於」'],[r`x,\ y`,'必須是正數'],[r`a`,'底數，必須是正數且不等於 1']],use:[['地震規模與分貝','其實是把很大的數字用對數壓縮'],['酸鹼值 pH','氫離子濃度的對數'],['複利','算錢需要幾年才能翻倍']]},
+{id:'comb',subj:'數學',lv:'中等',name:'組合數',tex:r`\binom{n}{r}=\frac{n!}{r!(n-r)!}`,sym:[[r`\binom{n}{r}`,'從 n 個中挑 r 個，不在意順序的方法數'],[r`n!`,'階乘，1×2×3×…×n'],[r`n,\ r`,'n 是總數，r 是要挑的數量']],use:[['樂透與抽籤','算中獎的機率'],['分組','從班上挑出幾個人的方法數'],['牌局機率','算抽到某種牌型的機率']]},
+{id:'geo',subj:'數學',lv:'中等',name:'等比級數和',tex:r`S_n=\frac{a_1(1-r^n)}{1-r}`,sym:[[r`S_n`,'前 n 項的總和'],[r`a_1`,'第一項'],[r`r`,'公比，每一項是前一項的幾倍，不能是 1'],[r`n`,'項數']],use:[['複利存款','每年存一筆，算幾年後總共有多少'],['藥物在體內累積','每次服藥後代謝掉一部分，算體內總量'],['彈跳球','每次彈起高度是前次的固定比例，算總路程']]},
+{id:'cos',subj:'數學',lv:'困難',name:'餘弦定理',tex:r`c^2=a^2+b^2-2ab\cos C`,sym:[[r`a,\ b,\ c`,'三角形的三個邊'],[r`C`,'邊 c 對面的角'],[r`\cos C`,'餘弦；C = 90° 時是 0，就變成畢氏定理']],use:[['測量沒辦法直接量的距離','例如隔著池塘的兩點，量兩邊和夾角就能算'],['導航與定位','用三角測量算位置'],['機械連桿','算連桿轉到某個角度時兩端的距離']]},
+{id:'sd',subj:'數學',lv:'困難',name:'標準差',tex:r`\sigma=\sqrt{\frac{\sum_{i=1}^{N}(x_i-\mu)^2}{N}}`,sym:[[r`\sigma`,'標準差，資料離平均值大約有多遠'],[r`\mu`,'平均值'],[r`x_i`,'第 i 筆資料'],[r`N`,'資料的總筆數']],use:[['成績分散程度','平均一樣，標準差小的班級分數比較集中'],['品質管制','工廠看產品尺寸有沒有穩定'],['投資風險','標準差越大，價格上下波動越大']]},
+{id:'euler',subj:'數學',lv:'困難',name:'歐拉公式',tex:r`e^{i\theta}=\cos\theta+i\sin\theta`,sym:[[r`e`,'自然對數的底，約 2.718'],[r`i`,'虛數單位，i² = −1'],[r`\theta`,'角度（弧度），從正實數軸逆時針量起']],use:[['交流電與訊號','用旋轉的複數表示波的變化'],['傅立葉分析','把複雜的波拆成許多旋轉的圓']]},
+{id:'shm',subj:'物理',lv:'困難',name:'簡諧運動',tex:r`x(t)=A\cos(\omega t),\quad \omega=\sqrt{\frac{k}{m}}`,sym:[[r`x`,'離平衡位置的位移'],[r`A`,'振幅，最遠離開平衡位置的距離'],[r`\omega`,'角頻率，每秒轉過的弧度'],[r`k,\ m`,'彈力常數與質量']],use:[['鐘錶','用固定週期的振動計時'],['建築防震','調整結構的振動頻率，避免共振']]}
+,{id:'avgvel',subj:'物理',lv:'基礎',name:'平均速度',tex:r`\bar v=\frac{\Delta x}{\Delta t}`,sym:[[r`\bar v`,'平均速度，位移除以所花時間'],[r`\Delta x`,'位置的改變量，也就是位移'],[r`\Delta t`,'經過的時間']],use:[['行程分析','用總位移除以總時間求平均速度'],['運動資料','比較不同時間區段的平均運動情形']]}
+,{id:'accel',subj:'物理',lv:'基礎',name:'加速度',tex:r`a=\frac{v-v_0}{t}`,sym:[[r`a`,'平均加速度，速度每秒改變多少'],[r`v`,'末速度'],[r`v_0`,'初速度'],[r`t`,'速度改變所經過的時間']],use:[['汽車起步','由速度變化與時間求加速度'],['煞車分析','速度減少時，加速度方向與速度相反']]}
+,{id:'freefall',subj:'物理',lv:'中等',name:'自由落體位移',tex:r`h=\frac{1}{2}gt^2`,sym:[[r`h`,'由靜止開始下落的距離'],[r`g`,'重力加速度，近地面約 9.8 m/s²'],[r`t`,'下落時間']],use:[['落體實驗','由下落時間估算物體下降距離'],['攝影分析','利用影格時間與位置變化分析落體運動']]}
+,{id:'momentum',subj:'物理',lv:'中等',name:'動量',tex:r`p=mv`,sym:[[r`p`,'動量，描述物體運動的量，單位 kg·m/s'],[r`m`,'物體質量'],[r`v`,'物體速度，需注意方向']],use:[['碰撞分析','比較碰撞前後物體的動量'],['運動安全','了解質量與速度如何影響動量']]}
+,{id:'impulse',subj:'物理',lv:'中等',name:'衝量與動量變化',tex:r`J=F\Delta t=\Delta p`,sym:[[r`J`,'衝量，力與作用時間的乘積'],[r`F`,'作用力；此式以合力恆定為例'],[r`\Delta t`,'力作用的時間'],[r`\Delta p`,'動量的改變量']],use:[['球拍擊球','球拍施力一段時間，使球的動量改變'],['安全緩衝','延長碰撞作用時間，可降低平均作用力']]}
+,{id:'energy',subj:'物理',lv:'中等',name:'力學能守恆',tex:r`E_k+U=\text{constant}`,sym:[[r`E_k`,'動能'],[r`U`,'位能；此處以重力位能為例'],[r`\text{constant}`,'在只有保守力做功等適用條件下，總力學能保持不變']],use:[['雲霄飛車','忽略摩擦時，動能與位能互相轉換'],['自由落體','下降時位能減少、動能增加']]}
+,{id:'buoy',subj:'物理',lv:'中等',name:'浮力',tex:r`F_B=\rho_{液}gV_{排}`,sym:[[r`F_B`,'浮力，液體對物體向上的作用力'],[r`\rho_{液}`,'液體密度'],[r`V_{排}`,'物體排開液體的體積'],[r`g`,'重力加速度']],use:[['船舶設計','估算船體排開水的體積與浮力'],['物體浮沉','比較浮力與物體重量']]}
+,{id:'heat',subj:'物理',lv:'中等',name:'熱量與溫度變化',tex:r`Q=mc\Delta T`,sym:[[r`Q`,'吸收或放出的熱量'],[r`m`,'物體質量'],[r`c`,'比熱容，代表單位質量升高一度所需熱量'],[r`\Delta T`,'溫度變化量']],use:[['加熱水','估算把水加熱到指定溫度所需熱量'],['材料比較','比較不同材料升溫所需的熱量']]}
+,{id:'wave',subj:'物理',lv:'中等',name:'波速公式',tex:r`v=f\lambda`,sym:[[r`v`,'波速，波傳播的速度'],[r`f`,'頻率，每秒振動次數'],[r`\lambda`,'波長，相鄰同相位點的距離']],use:[['聲音傳播','由頻率與波長求聲波速度'],['水波實驗','觀察頻率改變時波長如何變化']]}
+,{id:'period',subj:'物理',lv:'基礎',name:'週期與頻率',tex:r`f=\frac{1}{T}`,sym:[[r`f`,'頻率，每秒完成的週期數，單位 Hz'],[r`T`,'週期，完成一次振動所需時間，單位 s']],use:[['振動實驗','由週期換算頻率'],['交流訊號','描述電訊號每秒重複幾次']]}
+,{id:'seriesr',subj:'物理',lv:'中等',name:'串聯電阻',tex:r`R_{總}=R_1+R_2+\cdots+R_n`,sym:[[r`R_{總}`,'串聯電路的總電阻'],[r`R_1, R_2`,'各個電阻的阻值'],[r`n`,'電阻的數量']],use:[['串聯電路','計算多個串聯電阻的等效電阻'],['電路設計','預估串聯元件對電流的影響']]}
+,{id:'parallelr',subj:'物理',lv:'中等',name:'並聯電阻',tex:r`\frac{1}{R_{總}}=\frac{1}{R_1}+\frac{1}{R_2}+\cdots+\frac{1}{R_n}`,sym:[[r`R_{總}`,'並聯電路的等效電阻'],[r`R_1, R_2`,'各支路的電阻值'],[r`n`,'並聯電阻的數量']],use:[['家庭電路概念','理解並聯支路的等效電阻'],['電路計算','求多個並聯電阻的總阻值']]}
+,{id:'arith',subj:'數學',lv:'基礎',name:'等差數列通項',tex:r`a_n=a_1+(n-1)d`,sym:[[r`a_n`,'數列第 n 項'],[r`a_1`,'第一項'],[r`d`,'公差，相鄰兩項的差'],[r`n`,'項數位置']],use:[['座位排列','每排座位數固定增加時求第 n 排數量'],['規律觀察','由首項與公差求任意一項']]}
+,{id:'geoseq',subj:'數學',lv:'中等',name:'等比數列通項',tex:r`a_n=a_1r^{n-1}`,sym:[[r`a_n`,'數列第 n 項'],[r`a_1`,'第一項'],[r`r`,'公比，相鄰兩項的比值'],[r`n`,'項數位置']],use:[['倍數成長','計算固定倍數增加後的數值'],['折扣與衰減','分析每期乘上固定比例的變化']]}
+,{id:'sine',subj:'數學',lv:'中等',name:'正弦定理',tex:r`\frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C}`,sym:[[r`a,b,c`,'三角形各邊長'],[r`A,B,C`,'各邊所對的內角'],[r`\sin`,'正弦函數']],use:[['三角測量','已知一邊與兩角等條件求其他邊'],['測量距離','利用角度與已知邊長估算遠處距離']]}
+,{id:'trigadd',subj:'數學',lv:'困難',name:'正弦和角公式',tex:r`\sin(\alpha+\beta)=\sin\alpha\cos\beta+\cos\alpha\sin\beta`,sym:[[r`\alpha,\beta`,'兩個角度，通常以弧度表示'],[r`\sin`,'正弦函數'],[r`\cos`,'餘弦函數']],use:[['三角恆等式','將兩角和的正弦展開'],['波形與相位','分析兩個角度合成後的三角函數']]}
+,{id:'logpower',subj:'數學',lv:'中等',name:'對數的乘冪規則',tex:r`\log_a(x^n)=n\log_a x`,sym:[[r`a`,'對數底數，a>0 且 a≠1'],[r`x`,'真數，需大於 0'],[r`n`,'指數']],use:[['對數化簡','把指數移到對數前面'],['科學計算','簡化含有次方的對數式']]}
+,{id:'prob',subj:'數學',lv:'基礎',name:'古典機率',tex:r`P(A)=\frac{\text{有利結果數}}{\text{所有等可能結果數}}`,sym:[[r`P(A)`,'事件 A 發生的機率'],['有利結果數','符合事件 A 的結果數量'],['所有等可能結果數','全部可能且機會相同的結果數量']],use:[['抽籤','計算抽到指定籤的機率'],['骰子與硬幣','在各結果等可能時求事件機率']]}
+,{id:'mean',subj:'數學',lv:'基礎',name:'算術平均數',tex:r`\bar{x}=\frac{x_1+x_2+\cdots+x_n}{n}`,sym:[[r`\bar{x}`,'所有資料的算術平均數'],[r`x_1,\ldots,x_n`,'每一筆資料'],[r`n`,'資料筆數']],use:[['成績統計','計算一組成績的平均'],['實驗數據','以平均值代表多次測量的中心位置']]}
+,{id:'vertex',subj:'數學',lv:'中等',name:'二次函數頂點',tex:r`x_v=-\frac{b}{2a},\quad y_v=f(x_v)`,sym:[[r`x_v`,'頂點的 x 座標'],[r`y_v`,'頂點的 y 座標'],[r`a,b`,'二次函數 ax²+bx+c 的係數']],use:[['拋物線圖形','找出二次函數的最高點或最低點'],['最佳化問題','求二次模型的極大或極小值']]}
+,{id:'powerderiv',subj:'數學',lv:'困難',name:'冪次函數微分',tex:r`\frac{d}{dx}x^n=nx^{n-1}`,sym:[[r`\frac{d}{dx}`,'對 x 微分，求瞬間變化率'],[r`n`,'常數指數'],[r`x`,'自變數']],use:[['曲線斜率','求冪次函數在各點的切線斜率'],['速度與加速度','位置函數微分可得到速度，速度再微分可得加速度']]}
+,{id:'intpower',subj:'數學',lv:'困難',name:'冪次函數積分',tex:r`\int x^n\,dx=\frac{x^{n+1}}{n+1}+C\quad(n\ne-1)`,sym:[[r`\int`,'積分符號，表示反微分或累積'],[r`n`,'指數，需滿足 n 不等於 −1'],[r`C`,'積分常數']],use:[['反微分','由導數反推原函數'],['位移與面積','由速度函數積分求位移，或求曲線下的面積']]}
+
+,{id:'geo_pressure',subj:'地科',lv:'基礎',name:'液體內部壓力',tex:r`P=\rho gh`,sym:[[r`P`,'液體深度 h 處的壓力（不含大氣壓）'],[r`\rho`,'液體密度'],[r`g`,'重力加速度'],[r`h`,'距離液面的垂直深度']],use:[['海洋探測','水越深，周圍水壓越大；深海設備需承受更高壓力'],['水庫與水壩','水壩底部承受的水壓較大，因此結構設計需要考慮深度']]}
+,{id:'geo_density',subj:'地科',lv:'基礎',name:'密度與浮沉判斷',tex:r`\rho=\frac{m}{V}`,sym:[[r`\rho`,'物質密度'],[r`m`,'質量'],[r`V`,'體積']],use:[['岩石辨識','比較不同岩石的密度，作為辨識特徵之一'],['地球分層','地球內部物質密度不同，與分層結構有關']]}
+,{id:'geo_wave',subj:'地科',lv:'中等',name:'地震波速率',tex:r`v=\frac{d}{t}`,sym:[[r`v`,'地震波平均傳播速率'],[r`d`,'波傳播的距離'],[r`t`,'傳播所需時間']],use:[['地震定位','比較不同測站收到地震波的時間，協助推估震央位置'],['地球內部探測','地震波速度與路徑變化可用來研究地球內部構造']]}
+,{id:'geo_plate',subj:'地科',lv:'中等',name:'板塊平均移動速率',tex:r`v=\frac{\Delta x}{\Delta t}`,sym:[[r`v`,'板塊平均移動速率'],[r`\Delta x`,'一段時間內的位移'],[r`\Delta t`,'經過的時間']],use:[['板塊運動','以長時間的位移估算板塊相對移動速率'],['海底擴張','比較洋中脊兩側岩石年齡與距離，研究海底擴張']]}
+,{id:'geo_lapse',subj:'地科',lv:'中等',name:'氣溫垂直遞減率',tex:r`\Gamma=-\frac{\Delta T}{\Delta z}`,sym:[[r`\Gamma`,'氣溫隨高度增加而下降的速率'],[r`\Delta T`,'兩個高度間的氣溫差'],[r`\Delta z`,'兩個測量位置的高度差']],use:[['山區氣候','估算不同海拔高度的氣溫差；實際數值會隨天氣與大氣狀態改變'],['大氣穩定度','比較環境直減率與氣塊溫度變化，判斷大氣穩定情形']]}
+,{id:'geo_humidity',subj:'地科',lv:'中等',name:'相對濕度',tex:r`RH=\frac{e}{e_s}\times100\%`,sym:[[r`RH`,'相對濕度'],[r`e`,'目前水氣壓'],[r`e_s`,'相同溫度下的飽和水氣壓']],use:[['天氣觀測','比較目前水氣含量與飽和狀態'],['露與霧','空氣冷卻接近飽和時，水氣可能凝結成小水滴']]}
+,{id:'geo_kepler',subj:'地科',lv:'困難',name:'克卜勒第三定律',tex:r`T^2\propto a^3`,sym:[[r`T`,'天體繞行中心天體的公轉週期'],[r`a`,'軌道半長軸；圓軌道時等於軌道半徑'],[r`\propto`,'成正比；在相同中心天體的條件下使用']],use:[['行星公轉','比較同一恆星系統中不同軌道的公轉週期'],['衛星軌道','分析繞同一中心天體運行的衛星週期與軌道大小']]}
+,{id:'geo_tide',subj:'地科',lv:'中等',name:'潮汐週期與頻率',tex:r`f=\frac{1}{T}`,sym:[[r`f`,'週期性變化的頻率'],[r`T`,'完成一次週期所需時間']],use:[['潮汐觀測','以週期描述潮位變化；實際潮汐會受海岸形狀與多種天文因素影響'],['海洋紀錄','分析潮位資料中的週期性變化']]}
+
+];
+const EXTRA_G={
+avgvel:W(L(25,150,300,150)+L(40,20,40,170)+`<line x1="55" y1="135" x2="260" y2="45" class="c"/><circle cx="55" cy="135" r="5" class="b"/><circle cx="260" cy="45" r="5" class="b"/>`+T('Δx',150,145)+T('Δt',275,165)),
+accel:W(L(35,155,300,155)+L(35,20,35,155)+`<line x1="55" y1="135" x2="270" y2="40" class="c"/>`+T('v',280,38)+T('t',290,174)+T('斜率 = a',175,95)),
+freefall:W(L(30,165,300,165)+L(50,15,50,170)+`<path d="M95 35 Q95 100 250 160" class="c"/><circle cx="95" cy="35" r="7" class="b"/>`+A(95,45,95,105,'g',104,100)+T('h',265,95)),
+momentum:W(L(20,150,300,150)+`<rect x="55" y="90" width="65" height="60" class="b"/><rect x="200" y="90" width="65" height="60" class="b"/>`+A(120,115,185,115,'v',150,105)+T('p = mv',125,55)),
+impulse:W(L(25,150,300,150)+L(35,20,35,155)+`<path d="M35 150 L80 150 L80 55 L155 55 L155 150 L285 150" class="c"/>`+T('F',95,45)+T('Δt',100,172)+T('面積 = J',190,90)),
+energy:W(L(30,155,300,155)+`<rect x="55" y="35" width="45" height="120" class="s"/><rect x="220" y="105" width="45" height="50" class="s"/>`+A(100,60,220,120,'能量轉換',130,75)+T('位能',58,25)+T('動能',220,95)),
+buoy:W(L(20,110,300,110)+`<path d="M20 110 Q45 105 70 110 T120 110 T170 110 T220 110 T270 110 T320 110 L320 180 L20 180Z" style="fill:var(--pen);opacity:.16"/><rect x="125" y="65" width="70" height="75" class="b"/>`+A(160,65,160,20,'浮力',168,25)+A(160,140,160,178,'重力',168,174)),
+heat:W(L(35,155,300,155)+L(35,20,35,155)+`<polyline points="45,145 85,125 125,105 165,85 205,65 245,45 285,25" class="c"/>`+T('ΔT',275,175)+T('Q',18,25)),
+wave:W(L(20,95,300,95)+`<polyline points="${pts(x=>[20+280*x,95-48*Math.sin(2*Math.PI*x)],0,1,.02)}" class="c"/>`+L(55,95,125,95)+A(55,95,125,95,'λ',82,85)+T('波長',82,145)),
+period:W(L(20,95,300,95)+`<polyline points="${pts(x=>[20+280*x,95-45*Math.sin(4*Math.PI*x)],0,1,.02)}" class="c"/>`+A(30,145,170,145,'T',95,165)+T('一秒完成 f 次',170,35)),
+seriesr:W(L(25,95,295,95)+[55,145,235].map(x=>`<rect x="${x}" y="72" width="38" height="46" class="b"/>`).join('')+L(25,95,55,95)+L(93,95,145,95)+L(183,95,235,95)+L(273,95,295,95)+T('R₁',60,65)+T('R₂',150,65)+T('R₃',240,65)),
+parallelr:W(L(25,45,295,45)+L(25,145,295,145)+[75,160,245].map(x=>`<path d="M${x} 45 V70 l-10 8 20 10 -20 10 20 10 -10 7 V145" class="c"/>`).join('')+T('支路',145,25)),
+arith:W(L(25,155,300,155)+[0,1,2,3,4,5].map(i=>`<rect x="${35+i*43}" y="${140-i*17}" width="26" height="${15+i*17}" class="b"/>`).join('')+T('每項固定 + d',105,25)),
+geoseq:W(L(25,155,300,155)+`<polyline points="35,145 80,130 125,105 170,70 215,35 260,15" class="c"/>`+T('每項 × r',115,175)),
+sine:W(L(30,150,295,150)+L(30,20,30,165)+`<path d="M45 150 L250 45 L250 150Z" class="s"/><path d="M250 45 L250 150" class="c"/>`+T('A',115,145)+T('B',255,145)+T('a',145,85)),
+trigadd:W(L(20,95,300,95)+`<polyline points="${pts(x=>[20+280*x,95-34*Math.sin(2*Math.PI*x)],0,1,.02)}" class="s"/><polyline points="${pts(x=>[20+280*x,95-34*Math.sin(2*Math.PI*x+0.9)],0,1,.02)}" class="c"/>`+T('α + β',135,25)),
+logpower:W(L(30,155,300,155)+L(30,20,30,155)+`<polyline points="${pts(x=>[30+260*x,155-115*Math.log(1+9*x)/Math.log(10)],0,1,.02)}" class="c"/>`+T('y = log(xⁿ)',150,25)),
+prob:W(` <circle cx="160" cy="95" r="70" class="s"/><path d="M160 95 L160 25 A70 70 0 0 1 220 130Z" style="fill:var(--pen);opacity:.3;stroke:var(--ink)"/>`+T('有利結果',165,80)+T('全部結果',55,175)),
+mean:W(L(25,155,300,155)+L(25,20,25,155)+[55,90,125,160,195,230,265].map((x,i)=>`<rect x="${x}" y="${[90,60,115,45,100,75,120][i]}" width="18" height="${155-[90,60,115,45,100,75,120][i]}" class="b"/>`).join('')+L(40,82,290,82)+T('平均值',245,70)),
+vertex:W(L(20,100,300,100)+L(160,15,160,180)+`<polyline points="${pts(x=>[160+30*x,35+12*x*x],-3.3,3.3,.1)}" class="c"/><circle cx="160" cy="35" r="5" class="b"/>`+T('頂點',170,30)),
+powerderiv:W(L(25,155,300,155)+L(35,20,35,165)+`<polyline points="${pts(x=>[35+60*x,150-12*x*x],-2,2,.05)}" class="c"/><line x1="65" y1="126" x2="245" y2="30" class="s" stroke-dasharray="4 3"/>`+T('切線斜率',190,25)),
+intpower:W(L(25,155,300,155)+L(35,20,35,165)+`<polygon points="${pts(x=>[35+60*x,150-12*x*x],0,2,.05)} 155,150 35,150" style="fill:var(--pen);opacity:.2"/><polyline points="${pts(x=>[35+60*x,150-12*x*x],0,2,.05)}" class="c"/>`+T('累積面積',175,115))
+,geo_pressure:W(L(25,45,295,45)+`<path d="M25 45 L25 175 L295 175 L295 45" style="fill:var(--pen);opacity:.12;stroke:var(--ink)"/><path d="M25 45 Q55 38 85 45 T145 45 T205 45 T295 45" class="c"/>`+A(160,55,160,155,'h',170,110)+A(160,155,245,155,'P 增大',205,145)+T('液面',35,30)+T('越深壓力越大',165,185)),
+geo_density:W(` <rect x="45" y="55" width="85" height="85" class="b"/><rect x="190" y="35" width="55" height="105" class="s"/>`+T('相同質量',105,25)+T('體積較小 → 密度較大',115,170)+T('m',80,105)+T('V',210,95)),
+geo_wave:W(L(20,95,300,95)+`<polyline points="${pts(x=>[20+280*x,95-35*Math.sin(2*Math.PI*2*x)],0,1,.01)}" class="c"/>`+A(35,145,275,145,'傳播距離 d',120,165)+T('v = d / t',125,25)),
+geo_plate:W(L(20,150,300,150)+`<path d="M35 85 L145 85 L160 105 L175 85 L285 85" class="c"/><path d="M35 85 L145 85 L160 105 L175 85 L285 85 L285 150 L35 150Z" style="fill:var(--pen);opacity:.12"/>`+A(85,65,135,65,'板塊移動',95,52)+A(235,65,185,65,'板塊移動',195,52)+T('板塊邊界示意',105,180)),
+geo_lapse:W(L(55,160,55,20)+L(55,160,280,160)+`<polyline points="75,35 120,65 165,95 210,125 255,150" class="c"/>`+T('高度 z',12,25)+T('氣溫 T',250,180)+T('高度增加，氣溫通常下降',75,20)),
+geo_humidity:W(` <circle cx="155" cy="92" r="58" fill="none" stroke="var(--line)" stroke-width="18"/><circle cx="155" cy="92" r="58" fill="none" stroke="var(--pen)" stroke-width="18" stroke-dasharray="218 365" transform="rotate(-90 155 92)"/>`+T('RH',138,88)+T('水氣壓 / 飽和水氣壓',92,175)),
+geo_kepler:W(` <ellipse cx="160" cy="95" rx="118" ry="48" class="s"/><circle cx="92" cy="95" r="12" style="fill:var(--pen)"/><circle cx="270" cy="95" r="5" class="b"/>`+L(92,95,278,95)+T('中心天體',45,75)+T('行星軌道示意',165,165)+T('T² ∝ a³',125,25)),
+geo_tide:W(L(20,100,300,100)+`<polyline points="${pts(x=>[20+280*x,100-38*Math.sin(2*Math.PI*2*x)],0,1,.01)}" class="c"/>`+A(35,150,175,150,'T',95,170)+T('潮位隨時間週期變化',110,25))
+
+};
+Object.assign(G,EXTRA_G); D.forEach(d=>{if(EXTRA_G[d.id])d.g=d.id;});
+const U={
+newton:[['電梯與車輛','算啟動、煞車時，乘客感受到的力'],['工程結構','估算橋梁、起重機要承受多大的力'],['運動','算球被踢出去時的加速度']],
+fric:[['汽車煞車','輪胎與路面的摩擦力，決定煞車距離'],['斜坡與無障礙坡道','設計物體不會滑落的坡度'],['登山與滑雪','判斷雪地或岩面能不能站穩']],
+ek:[['交通安全','車速加倍，動能變成四倍，所以超速特別危險'],['發電','風力、水力發電就是利用流動的動能'],['運動','估算球或選手撞擊時的能量']],
+proj:[['運動','鉛球、標槍、足球長傳，沒有空氣阻力時約 45° 射程最遠'],['噴泉與消防水柱','調整噴射角度，讓水落在想要的位置'],['遊戲與動畫','模擬物體被拋出去的軌跡']],
+pyth:[['建築與木工','用 3、4、5 檢查牆角是不是直角'],['地圖與導航','算兩點之間的直線距離'],['螢幕尺寸','用長和寬算出對角線']],
+quad:[['拋體運動','算物體什麼時候落地'],['商業','求利潤最大或成本最小的價格'],['工程','設計拋物線形的橋拱與反射面']],
+circ:[['波與振動','表示聲音、光、交流電的變化'],['導航與遊戲','由角度算出位置'],['證明與化簡','化簡三角函數式子，積分和證明常用']],
+sum:[['儲蓄與分期','每期固定增加金額的總額'],['堆疊與座位','一層比一層多固定個數，算總共幾個'],['程式','估算迴圈總共執行幾次']],
+integ:[['面積與體積','不規則圖形的面積、容器的容量'],['物理','由速度算位移，由力算作功'],['機率與統計','機率密度曲線下的面積']],
+deriv:[['速度與加速度','位置對時間的變化率'],['經濟','邊際成本、邊際利潤'],['最佳化','找最大值與最小值，導數為 0 的地方']]
+};
+let S='全部',V='全部',GD='全部',cur='newton',TB='g';
+let view='home',ZN=null,ZH='#zone-all',curZone='all';
+
+// 高中課綱公式庫擴充（依必修／加深加廣主題分類；公式仍須配合教材脈絡與適用條件）
+D.push(
+{id:'hs_vavg',subj:'物理',lv:'基礎',name:'平均速度',tex:r`\bar v=\frac{\Delta x}{\Delta t}`,sym:[[r`\Delta x`,'位置變化量'],[r`\Delta t`,'經過時間']] ,use:[['運動學','以位移除以時間求平均速度']]},
+{id:'hs_acc',subj:'物理',lv:'基礎',name:'等加速度運動',tex:r`v=v_0+at`,sym:[[r`v_0`,'初速度'],[r`a`,'加速度'],[r`t`,'時間']] ,use:[['直線運動','描述固定加速度下速度隨時間的變化']]},
+{id:'hs_dx',subj:'物理',lv:'基礎',name:'等加速度位移',tex:r`\Delta x=v_0t+\frac12at^2`,sym:[[r`\Delta x`,'位移'],[r`v_0`,'初速度'],[r`a`,'加速度'],[r`t`,'時間']]},
+{id:'hs_v2',subj:'物理',lv:'中等',name:'速度位移關係',tex:r`v^2-v_0^2=2a\Delta x`,sym:[[r`v`,'末速度'],[r`v_0`,'初速度'],[r`a`,'加速度'],[r`\Delta x`,'位移']]},
+{id:'hs_centrip',subj:'物理',lv:'中等',name:'向心加速度',tex:r`a_c=\frac{v^2}{r}=\omega^2r`,sym:[[r`v`,'切線速率'],[r`r`,'圓周半徑'],[r`\omega`,'角速度']]},
+{id:'hs_angular',subj:'物理',lv:'中等',name:'角速度與週期',tex:r`\omega=\frac{2\pi}{T}=2\pi f`,sym:[[r`T`,'週期'],[r`f`,'頻率']]},
+{id:'hs_grav',subj:'物理',lv:'中等',name:'萬有引力定律',tex:r`F=G\frac{m_1m_2}{r^2}`,sym:[[r`G`,'萬有引力常數'],[r`m_1,m_2`,'兩物體質量'],[r`r`,'兩質心距離']]},
+{id:'hs_potgrav',subj:'物理',lv:'中等',name:'重力位能（近地面）',tex:r`U=mgh`,sym:[[r`m`,'質量'],[r`g`,'重力加速度'],[r`h`,'相對參考面的高度']]},
+{id:'hs_power',subj:'物理',lv:'基礎',name:'功率',tex:r`P=\frac{W}{t}=Fv`,sym:[[r`W`,'作功量'],[r`t`,'時間'],[r`F`,'沿運動方向的力'],[r`v`,'速率']]},
+{id:'hs_eff',subj:'物理',lv:'基礎',name:'效率',tex:r`\eta=\frac{E_{\rm out}}{E_{\rm in}}\times100\%`,sym:[[r`E_{\rm out}`,'有用輸出能量'],[r`E_{\rm in}`,'輸入能量']]},
+{id:'hs_heat',subj:'物理',lv:'基礎',name:'熱量與溫度變化',tex:r`Q=mc\Delta T`,sym:[[r`Q`,'吸收或放出的熱量'],[r`m`,'質量'],[r`c`,'比熱'],[r`\Delta T`,'溫度變化']]},
+{id:'hs_latent',subj:'物理',lv:'中等',name:'相變化潛熱',tex:r`Q=mL`,sym:[[r`m`,'物質質量'],[r`L`,'比潛熱']]},
+{id:'hs_wave',subj:'物理',lv:'基礎',name:'波速公式',tex:r`v=f\lambda`,sym:[[r`v`,'波速'],[r`f`,'頻率'],[r`\lambda`,'波長']]},
+{id:'hs_snell',subj:'物理',lv:'中等',name:'折射定律',tex:r`n_1\sin\theta_1=n_2\sin\theta_2`,sym:[[r`n_1,n_2`,'兩介質折射率'],[r`\theta_1`,'入射角'],[r`\theta_2`,'折射角']]},
+{id:'hs_ohm',subj:'物理',lv:'基礎',name:'歐姆定律',tex:r`V=IR`,sym:[[r`V`,'電壓'],[r`I`,'電流'],[r`R`,'電阻']]},
+{id:'hs_elec',subj:'物理',lv:'中等',name:'電功率',tex:r`P=VI=I^2R=\frac{V^2}{R}`,sym:[[r`P`,'電功率'],[r`V`,'電壓'],[r`I`,'電流'],[r`R`,'電阻']]},
+{id:'hs_coulomb',subj:'物理',lv:'中等',name:'庫侖定律',tex:r`F=k\frac{|q_1q_2|}{r^2}`,sym:[[r`q_1,q_2`,'兩電荷量'],[r`r`,'電荷間距離'],[r`k`,'靜電力常數']]},
+{id:'hs_mole',subj:'化學',lv:'基礎',name:'莫耳數與粒子數',tex:r`N=nN_A`,sym:[[r`N`,'粒子總數'],[r`n`,'莫耳數'],[r`N_A`,'亞佛加厥常數']]},
+{id:'hs_molar',subj:'化學',lv:'基礎',name:'莫耳濃度',tex:r`C=\frac{n}{V}`,sym:[[r`C`,'莫耳濃度'],[r`n`,'溶質莫耳數'],[r`V`,'溶液體積（以 L 計）']]},
+{id:'hs_dilute',subj:'化學',lv:'中等',name:'稀釋公式',tex:r`C_1V_1=C_2V_2`,sym:[[r`C_1,V_1`,'稀釋前濃度與體積'],[r`C_2,V_2`,'稀釋後濃度與體積']]},
+{id:'hs_gas',subj:'化學',lv:'中等',name:'理想氣體方程式',tex:r`PV=nRT`,sym:[[r`P`,'壓力'],[r`V`,'體積'],[r`n`,'莫耳數'],[r`R`,'氣體常數'],[r`T`,'絕對溫度（K）']]},
+{id:'hs_boyle',subj:'化學',lv:'中等',name:'波以耳定律',tex:r`P_1V_1=P_2V_2`,sym:[[r`P`,'壓力'],[r`V`,'體積'],['條件','定溫、定量氣體']]},
+{id:'hs_charles',subj:'化學',lv:'中等',name:'查理定律',tex:r`\frac{V_1}{T_1}=\frac{V_2}{T_2}`,sym:[[r`V`,'氣體體積'],[r`T`,'絕對溫度（K）'],['條件','定壓、定量氣體']]},
+{id:'hs_ph',subj:'化學',lv:'中等',name:'pH 定義',tex:r`\mathrm{pH}=-\log[H^+]`,sym:[[r`[H^+]`,'氫離子莫耳濃度'],['log','常用對數']]},
+{id:'hs_rate',subj:'化學',lv:'中等',name:'反應速率',tex:r`v=-\frac{\Delta[A]}{\Delta t}`,sym:[[r`[A]`,'反應物 A 的濃度'],[r`\Delta t`,'時間間隔'],['負號','表示反應物濃度隨時間減少']]},
+{id:'hs_equil',subj:'化學',lv:'困難',name:'平衡常數表示式',tex:r`K_c=\frac{[C]^c[D]^d}{[A]^a[B]^b}`,sym:[['方程式','aA+bB ⇌ cC+dD'],[r`[X]`,'平衡時物種 X 的濃度']]},
+{id:'hs_yield',subj:'化學',lv:'基礎',name:'百分產率',tex:r`\%\text{產率}=\frac{\text{實際產量}}{\text{理論產量}}\times100\%`,sym:[['實際產量','實驗中實際得到的產物量'],['理論產量','依限量試劑計算的最大產量']]},
+{id:'hs_genetics',subj:'生物',lv:'基礎',name:'遺傳機率乘法規則',tex:r`P(A\cap B)=P(A)P(B)`,sym:[[r`P(A\cap B)`,'A 與 B 同時發生的機率'],['條件','A、B 為獨立事件']]},
+{id:'hs_pop',subj:'生物',lv:'中等',name:'族群成長模型',tex:r`\frac{dN}{dt}=rN`,sym:[[r`N`,'族群數量'],[r`r`,'內在成長率'],[r`t`,'時間']]},
+{id:'hs_energyeco',subj:'生物',lv:'基礎',name:'生態能量傳遞效率',tex:r`\eta=\frac{\text{下一營養階層能量}}{\text{前一營養階層能量}}\times100\%`,sym:[['能量傳遞效率','相鄰營養階層間能量轉移的比例']]},
+{id:'hs_photo',subj:'生物',lv:'基礎',name:'光合作用總反應式',tex:r`6CO_2+6H_2O\xrightarrow{\text{光}}C_6H_{12}O_6+6O_2`,sym:[['反應物','二氧化碳與水'],['產物','葡萄糖與氧氣']]},
+{id:'hs_resp',subj:'生物',lv:'基礎',name:'細胞呼吸總反應式',tex:r`C_6H_{12}O_6+6O_2\rightarrow6CO_2+6H_2O+\text{能量}`,sym:[['反應物','葡萄糖與氧氣'],['產物','二氧化碳、水及可利用能量']]},
+{id:'hs_hardy',subj:'生物',lv:'困難',name:'哈溫平衡',tex:r`p^2+2pq+q^2=1`,sym:[[r`p,q`,'族群中兩種等位基因頻率'],['條件','大型、隨機交配且無突變、遷移、天擇等影響的理想族群']]},
+{id:'hs_density',subj:'地科',lv:'基礎',name:'密度',tex:r`\rho=\frac{m}{V}`,sym:[[r`m`,'質量'],[r`V`,'體積']]},
+{id:'hs_epicenter',subj:'地科',lv:'中等',name:'地震波走時',tex:r`d=v\Delta t`,sym:[[r`d`,'波傳播距離'],[r`v`,'波速'],[r`\Delta t`,'傳播時間']]},
+{id:'hs_lapse',subj:'地科',lv:'中等',name:'環境氣溫直減率',tex:r`\Gamma=-\frac{\Delta T}{\Delta z}`,sym:[[r`\Delta T`,'氣溫變化'],[r`\Delta z`,'高度變化']]},
+{id:'hs_humidity',subj:'地科',lv:'中等',name:'相對濕度',tex:r`RH=\frac{e}{e_s}\times100\%`,sym:[[r`e`,'實際水氣壓'],[r`e_s`,'飽和水氣壓']]},
+{id:'hs_kepler',subj:'地科',lv:'中等',name:'克卜勒第三定律',tex:r`\frac{T^2}{a^3}=\text{常數}`,sym:[[r`T`,'公轉週期'],[r`a`,'軌道半長軸；同一中心天體時比例常數相同']]},
+{id:'hs_hydro',subj:'地科',lv:'基礎',name:'靜水壓力',tex:r`P=\rho gh`,sym:[[r`\rho`,'流體密度'],[r`g`,'重力加速度'],[r`h`,'液面下深度']]},
+{id:'hs_tide',subj:'地科',lv:'基礎',name:'頻率與週期',tex:r`f=\frac1T`,sym:[[r`f`,'頻率'],[r`T`,'週期']]}
+);
+
+
+D.push(
+{id:'hm_sine',subj:'數學',lv:'中等',name:'正弦定理',tex:r`\frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C}`,sym:[['a,b,c','分別為角 A、B、C 的對邊']]},
+{id:'hm_cosine',subj:'數學',lv:'中等',name:'餘弦定理',tex:r`c^2=a^2+b^2-2ab\cos C`,sym:[['a,b,c','三角形三邊'],['C','邊 a、b 的夾角']]},
+{id:'hm_sinearea',subj:'數學',lv:'中等',name:'三角形面積公式',tex:r`K=\frac12 ab\sin C`,sym:[['a,b','兩邊長'],['C','兩邊夾角']]},
+{id:'hm_sumangle',subj:'數學',lv:'中等',name:'正弦和角公式',tex:r`\sin(A+B)=\sin A\cos B+\cos A\sin B`,sym:[['A,B','任意角度']]},
+{id:'hm_cosadd',subj:'數學',lv:'中等',name:'餘弦和角公式',tex:r`\cos(A+B)=\cos A\cos B-\sin A\sin B`,sym:[['A,B','任意角度']]},
+{id:'hm_double',subj:'數學',lv:'中等',name:'正弦倍角公式',tex:r`\sin 2A=2\sin A\cos A`,sym:[['A','角度']]},
+{id:'hm_arith',subj:'數學',lv:'基礎',name:'等差數列通項',tex:r`a_n=a_1+(n-1)d`,sym:[['a₁','首項'],['d','公差'],['n','項數']]},
+{id:'hm_geo',subj:'數學',lv:'基礎',name:'等比數列通項',tex:r`a_n=a_1r^{n-1}`,sym:[['a₁','首項'],['r','公比'],['n','項數']]},
+{id:'hm_geosum',subj:'數學',lv:'中等',name:'等比級數和',tex:r`S_n=a_1\frac{1-r^n}{1-r}\quad(r\ne1)`,sym:[['a₁','首項'],['r','公比'],['n','項數']]},
+{id:'hm_binomial',subj:'數學',lv:'中等',name:'二項式定理',tex:r`(a+b)^n=\sum_{k=0}^{n}\binom nk a^{n-k}b^k`,sym:[['n','非負整數'],[r`\binom nk`,'二項式係數']]},
+{id:'hm_comb',subj:'數學',lv:'中等',name:'排列組合：組合數',tex:r`\binom nr=\frac{n!}{r!(n-r)!}`,sym:[['n','總物件數'],['r','選取數量']]},
+{id:'hm_perm',subj:'數學',lv:'中等',name:'排列數',tex:r`P(n,r)=\frac{n!}{(n-r)!}`,sym:[['n','總物件數'],['r','選取位置數']]},
+{id:'hm_variance',subj:'數學',lv:'中等',name:'母體變異數',tex:r`\sigma^2=\frac1N\sum_{i=1}^{N}(x_i-\mu)^2`,sym:[['μ','母體平均數'],['N','資料總數'],['xᵢ','第 i 筆資料']]},
+{id:'hm_zscore',subj:'數學',lv:'中等',name:'標準分數',tex:r`z=\frac{x-\mu}{\sigma}`,sym:[['x','觀察值'],['μ','平均數'],['σ','標準差']]},
+{id:'hm_dist',subj:'數學',lv:'基礎',name:'平面兩點距離',tex:r`d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}`,sym:[['(x₁,y₁),(x₂,y₂)','兩點座標']]},
+{id:'hm_circle',subj:'數學',lv:'基礎',name:'圓方程式',tex:r`(x-h)^2+(y-k)^2=r^2`,sym:[['(h,k)','圓心'],['r','半徑']]},
+{id:'hm_vecdot',subj:'數學',lv:'中等',name:'向量內積',tex:r`\vec a\cdot\vec b=|\vec a||\vec b|\cos\theta`,sym:[['θ','兩向量夾角']]},
+{id:'hm_line',subj:'數學',lv:'基礎',name:'直線斜率',tex:r`m=\frac{y_2-y_1}{x_2-x_1}`,sym:[['(x₁,y₁),(x₂,y₂)','直線上兩點']]},
+{id:'hm_deriv',subj:'數學',lv:'困難',name:'乘法微分法則',tex:r`(uv)'=u'v+uv'`,sym:[['u,v','可微函數']]},
+{id:'hm_chain',subj:'數學',lv:'困難',name:'鏈鎖律',tex:r`\frac{d}{dx}f(g(x))=f'(g(x))g'(x)`,sym:[['f,g','可微函數']]},
+{id:'hm_expderiv',subj:'數學',lv:'困難',name:'指數函數微分',tex:r`\frac{d}{dx}e^x=e^x`,sym:[['e','自然對數底數']]},
+{id:'hm_logderiv',subj:'數學',lv:'困難',name:'自然對數微分',tex:r`\frac{d}{dx}\ln x=\frac1x\quad(x>0)`,sym:[['x','正實數']]},
+{id:'hm_fundamental',subj:'數學',lv:'困難',name:'微積分基本定理',tex:r`\int_a^b f(x)\,dx=F(b)-F(a)`,sym:[['F','f 的一個反導函數']]},
+{id:'hm_prob',subj:'數學',lv:'基礎',name:'補事件機率',tex:r`P(A^c)=1-P(A)`,sym:[['Aᶜ','事件 A 不發生']]},
+{id:'hm_cond',subj:'數學',lv:'中等',name:'條件機率',tex:r`P(A|B)=\frac{P(A\cap B)}{P(B)}`,sym:[['A|B','已知 B 發生時 A 的機率']]}
+);
+
+const GR={circle:'國一',dens:'國一',newton:'國二',pyth:'國二',vel:'國二',wt:'國二',pres:'國二',square:'國二',slope:'國二',ek:'國三',quad:'國三',pe:'國三',ohm:'國三',pow:'國三',fric:'高一',circ:'高一',sum:'高一',disp:'高一',work:'高一',hooke:'高一',dist:'高一',log:'高一',geo:'高一',cos:'高一',proj:'高二',grav:'高二',pend:'高二',comb:'高二',sd:'高二',integ:'高三',deriv:'高三',euler:'大學',shm:'大學',avgvel:'國二',accel:'國二',freefall:'高一',momentum:'高一',impulse:'高二',energy:'高一',buoy:'高一',heat:'高一',wave:'高一',period:'國三',seriesr:'國三',parallelr:'國三',arith:'國一',geoseq:'高一',sine:'高一',trigadd:'高二',logpower:'高二',prob:'國二',mean:'國二',vertex:'高一',powerderiv:'高三',intpower:'高三',geo_pressure:'高一',geo_density:'國二',geo_wave:'高一',geo_plate:'高二',geo_lapse:'高一',geo_humidity:'高一',geo_kepler:'高二',geo_tide:'高一',hs_vavg:'高一',hs_acc:'高一',hs_dx:'高一',hs_v2:'高一',hs_centrip:'高二',hs_angular:'高二',hs_grav:'高二',hs_potgrav:'高一',hs_power:'高一',hs_eff:'高一',hs_heat:'高一',hs_latent:'高一',hs_wave:'高一',hs_snell:'高二',hs_ohm:'高一',hs_elec:'高一',hs_coulomb:'高二',hs_mole:'高一',hs_molar:'高一',hs_dilute:'高一',hs_gas:'高二',hs_boyle:'高二',hs_charles:'高二',hs_ph:'高二',hs_rate:'高二',hs_equil:'高三',hs_yield:'高一',hs_genetics:'高二',hs_pop:'高三',hs_energyeco:'高一',hs_photo:'高一',hs_resp:'高一',hs_hardy:'高三',hs_density:'高一',hs_epicenter:'高二',hs_lapse:'高一',hs_humidity:'高二',hs_kepler:'高二',hs_hydro:'高一',hs_tide:'高一',hm_sine:'高二',hm_cosine:'高二',hm_sinearea:'高二',hm_sumangle:'高二',hm_cosadd:'高二',hm_double:'高二',hm_arith:'高一',hm_geo:'高一',hm_geosum:'高一',hm_binomial:'高二',hm_comb:'高二',hm_perm:'高二',hm_variance:'高二',hm_zscore:'高一',hm_dist:'高一',hm_circle:'高一',hm_vecdot:'高二',hm_line:'高二',hm_deriv:'高二',hm_chain:'高二',hm_expderiv:'高三',hm_logderiv:'高三',hm_fundamental:'高三',hm_prob:'高三',hm_cond:'高三'};
+let run=null;
+const MK=`<defs><marker id='ar' markerWidth='8' markerHeight='8' refX='6' refY='4' orient='auto'><path d='M0,0L8,4L0,8z' style='fill:var(--pen)'/></marker></defs>`;
+const DM={'newton-0':['elev'],'newton-2':['push'],'fric-0':['brake'],'fric-1':['incline'],'fric-2':['incline',{mu:.1,th:35}],'ek-0':['brake',{v:25,mu:.7}],'proj-0':['proj'],'proj-1':['proj',{v:18,th:60}],'proj-2':['proj',{v:15,th:30}],'newton-s':['push'],'fric-s':['incline'],'ek-s':['brake'],'proj-s':['proj'],'hooke-s':['spring'],'shm-s':['spring'],'pend-s':['pend'],'circ-s':['unit'],'euler-s':['unit'],'quad-s':['quad'],'deriv-s':['deriv'],'integ-s':['integ'],'pyth-s':['pyth']};
+const SC={
+push:{ctl:[['F','推力 F（N）',0,60,1,30],['m','質量 m（kg）',1,10,.5,4],['mu','摩擦係數 μ',0,.6,.05,.2]],
+ro:p=>{const f=p.mu*p.m*10;return p.F>f?`推力 ${p.F} N，摩擦力 ${f.toFixed(1)} N，合力 ${(p.F-f).toFixed(1)} N，加速度 a = ${((p.F-f)/p.m).toFixed(2)} m/s²（g 取 10 m/s²）`:`推力 ${p.F} N 沒有超過最大靜摩擦力 ${f.toFixed(1)} N，物體推不動，合力是 0`},
+f:(p,s,dt)=>{const f=p.mu*p.m*10;s.v=s.v||0;s.x=s.x||0;const go=s.v>0||p.F>f;if(go)s.v=Math.max(0,s.v+(p.F-f)/p.m*dt);s.x=(s.x+s.v*dt*14)%110;const cx=100+s.x,fr=go?f:Math.min(p.F,f),N=p.m*10;
+return L(10,140,310,140)+`<rect x='${cx-25}' y='100' width='50' height='40' class='b'/>`+(p.F>0?A(cx+25,120,cx+25+p.F*1.1,120,'F',cx+30+p.F*1.1,116):'')+(fr>0?A(cx-25,128,cx-25-fr*1.1,128,'f',cx-30-fr*1.1,122):'')+A(cx,100,cx,100-N*.45,'N',cx+6,100-N*.45+10)+A(cx,125,cx,125+N*.45,'mg',cx+6,125+N*.45)}},
+elev:{ctl:[['A','電梯加速度的大小（m/s²）',0,5,.5,2]],
+ro:p=>`體重 60 kg 的人，體重計讀數會在 ${(60*(10-p.A)).toFixed(0)} N 到 ${(60*(10+p.A)).toFixed(0)} N 之間變化，N = m(g + a)。向上加速時讀數最大，向下加速時最小。`,
+f:(p,s,dt)=>{s.t=(s.t||0)+dt;const a=p.A*Math.sin(s.t*1.6),N=60*(10+a),y=-a*3;
+return L(100,10,100,180)+L(220,10,220,180)+`<rect x='110' y='${40+y}' width='100' height='110' class='b'/><circle cx='160' cy='${78+y}' r='9' class='s'/><line x1='160' y1='87' x2='160' y2='112' class='s' transform='translate(0 ${y})'/>`+A(160,106+y,160,106+y-N*.08,'N',168,106+y-N*.08+12)+A(160,122+y,160,122+y+48,'mg',168,122+y+44)+T(`a = ${a.toFixed(1)} m/s²`,225,30)+T(`N = ${N.toFixed(0)} N`,225,50)}},
+brake:{ctl:[['v','起始車速（m/s）',5,30,1,15],['mu','輪胎與路面的摩擦係數 μ',.1,.9,.05,.7]],
+ro:p=>`煞車距離 d = v²/(2μg) = ${(p.v*p.v/(20*p.mu)).toFixed(1)} m。車速加倍，距離變成四倍。動能 ½mv² = ${(p.v*p.v/2).toFixed(0)} kJ（車重 1000 kg，g 取 10 m/s²）`,
+f:(p,s,dt)=>{const a=p.mu*10,d=p.v*p.v/(2*a),sc=Math.min(5,190/d);
+if(s.pv!==p.v||s.pm!==p.mu){s.pv=p.v;s.pm=p.mu;s.v=p.v;s.x=0;s.h=0}
+const mv=s.v>0;if(mv){s.v=Math.max(0,s.v-a*dt);s.x+=s.v*dt}else{s.h+=dt;if(s.h>1.3)s.pv=null}
+const cx=60+s.x*sc,e=s.v*s.v/900;
+return L(10,138,310,138)+L(60,142,60,154)+L(60+d*sc,142,60+d*sc,154)+T(`d = ${d.toFixed(1)} m`,60,172)+`<rect x='${cx-30}' y='108' width='60' height='26' class='b'/><circle cx='${cx-18}' cy='136' r='6' class='b'/><circle cx='${cx+18}' cy='136' r='6' class='b'/>`+(s.v>1?A(cx,98,cx+s.v*2,98,'v',cx+s.v*2+4,102):'')+(mv?A(cx-30,122,cx-30-p.mu*60,122,'f',cx-36-p.mu*60,116):'')+`<rect x='285' y='30' width='20' height='80' class='s'/><rect x='285' y='${30+(1-e)*80}' width='20' height='${e*80}' style='fill:var(--pen);opacity:.5'/>`+T('動能',282,128)}},
+incline:{ctl:[['th','斜面角度 θ（°）',0,60,1,25],['mu','摩擦係數 μ',0,.8,.05,.3]],
+ro:p=>{const t=p.th*Math.PI/180,c=Math.cos(t),n=Math.sin(t),sl=n>p.mu*c;return `（取 m = 1 kg，g = 10 m/s²）下滑分力 ${(10*n).toFixed(1)} N，`+(sl?`摩擦力 ${(p.mu*10*c).toFixed(1)} N，合力 ${(10*(n-p.mu*c)).toFixed(1)} N，物體往下滑。`:`摩擦力等於下滑分力，合力是 0，物體不動。`)},
+f:(p,s,dt)=>{const t=p.th*Math.PI/180,c=Math.cos(t),n=Math.sin(t),L0=170,N=10*c,sl=n>p.mu*c,net=sl?10*(n-p.mu*c):0,fr=sl?p.mu*N:10*n;
+if(s.u==null)s.u=L0-35;s.v=s.v||0;if(sl){s.v+=net*dt;s.u-=s.v*dt*25;if(s.u<20){s.u=L0-35;s.v=0}}else{s.v=0;s.u=L0-35}
+const px=30+s.u*c,py=175-s.u*n,gx=px-15*n,gy=py-15*c;
+return `<polygon points='30,175 ${30+L0*c},175 ${30+L0*c},${175-L0*n}' class='b'/><path d='M66,175A36,36 0 0 0 ${30+36*c},${175-36*n}' class='s'/>`+T('θ',78,170)+`<g transform='translate(${px},${py}) rotate(${-p.th})'><rect x='-20' y='-30' width='40' height='30' class='b'/>`+A(0,-15,0,-15-N*5,'N',6,-15-N*5+10)+A(20,-15,20+fr*5,-15,'f',22,-20)+(sl?A(-20,-15,-20-net*5,-15,'合力',-50,-20):'')+`</g>`+A(gx,gy,gx,gy+50,'mg',gx+6,gy+46)}},
+proj:{ctl:[['v','出手速度 v₀（m/s）',5,30,1,20],['th','出手角度 θ（°）',10,80,1,45]],
+ro:p=>{const t=p.th*Math.PI/180;return `射程 R = v₀²sin2θ/g = ${(p.v*p.v*Math.sin(2*t)/10).toFixed(1)} m，最高 ${((p.v*Math.sin(t))**2/20).toFixed(1)} m（g 取 10 m/s²，不計空氣阻力）。重力一直向下、大小不變，速度箭頭的方向和長度則不斷改變。`},
+f:(p,s,dt)=>{const t=p.th*Math.PI/180,vx=p.v*Math.cos(t),vy0=p.v*Math.sin(t),T0=2*vy0/10,R=vx*T0,H=vy0*vy0/20,sc=Math.min(250/R,130/H);
+s.t=(s.t||0)+dt;if(s.t>T0+.8)s.t=0;const tt=Math.min(s.t,T0),x=vx*tt,y=vy0*tt-5*tt*tt,vy=vy0-10*tt,bx=30+x*sc,by=165-y*sc;
+let pl='';for(let k=0;k<=40;k++){const q=T0*k/40;pl+=`${(30+vx*q*sc).toFixed(1)},${(165-(vy0*q-5*q*q)*sc).toFixed(1)} `}
+return L(20,165,300,165)+`<polyline points='${pl}' class='s' stroke-dasharray='4 4'/><circle cx='${bx}' cy='${by}' r='6' style='fill:var(--ink)'/>`+A(bx,by,bx+vx*2,by-vy*2,'v',bx+vx*2+4,by-vy*2)+A(bx,by,bx,by+30,'mg',bx+6,by+34)}},
+spring:{ctl:[['k','彈力常數 k（N/m）',10,100,5,40],['A','拉開的距離 A（m）',.2,1,.05,.6]],
+ro:p=>`質量 1 kg，週期 T = 2π√(m/k) = ${(2*Math.PI/Math.sqrt(p.k)).toFixed(2)} s。拉得越遠、k 越大，彈力 F = −kx 越大；經過 x = 0 時彈力是 0。`,
+f:(p,s,dt)=>{s.t=(s.t||0)+dt;const x=p.A*Math.cos(Math.sqrt(p.k)*s.t),F=-p.k*x,bx=170+x*90,ex=bx-30;let z='M30,100 ';for(let i=1;i<=12;i++)z+=`L${(30+(ex-30)*i/12).toFixed(1)},${i%2?85:115} `;
+return L(20,150,310,150)+L(30,60,30,150)+`<path d='${z}L${ex},100' class='s'/><rect x='${bx-30}' y='80' width='60' height='40' class='b'/>`+L(170,150,170,160)+T('x = 0',150,176)+(Math.abs(F)>.5?A(bx,100,bx+F*1.3,100,'F',bx+F*1.3+(F>0?4:-14),96):'')+T(`x = ${x.toFixed(2)} m`,200,40)+T(`F = ${F.toFixed(1)} N`,200,60)}},
+pend:{ctl:[['L','擺長 L（m）',.3,2,.1,1],['th','最大擺角（°）',5,60,1,30]],
+ro:p=>`週期 T = 2π√(L/g) = ${(2*Math.PI*Math.sqrt(p.L/10)).toFixed(2)} s（g 取 10，擺角小時才準）。擺長加倍，週期只變 √2 倍，和擺錘質量無關。`,
+f:(p,s,dt)=>{s.t=(s.t||0)+dt;const a0=p.th*Math.PI/180,w=Math.sqrt(10/p.L),a=a0*Math.cos(w*s.t),om=-a0*w*Math.sin(w*s.t),Tn=10*Math.cos(a)+p.L*om*om,R=30+p.L*45,bx=160+R*Math.sin(a),by=20+R*Math.cos(a),tx=bx+(160-bx)/R*Tn*3,ty=by+(20-by)/R*Tn*3;
+return L(130,20,190,20)+L(160,20,bx,by)+`<circle cx='${bx}' cy='${by}' r='9' class='b'/>`+A(bx,by,tx,ty,'T',tx+6,ty)+A(bx,by,bx,by+30,'mg',bx+6,by+34)+T(`張力 T = ${Tn.toFixed(1)} N`,200,30)}},
+unit:{ctl:[['sp','轉動速度',1,8,1,3]],
+ro:p=>'點沿單位圓轉動：sinθ 是點的高度，cosθ 是點離 y 軸的水平距離，sin²θ + cos²θ 永遠等於 1。歐拉公式 e^(iθ) = cosθ + i sinθ，就是用複數寫出這個點。',
+f:(p,s,dt)=>{s.t=(s.t||0)+dt*p.sp*.25;const th=s.t%(2*Math.PI),c=Math.cos(th),n=Math.sin(th),px=160+70*c,py=95-70*n;
+return L(70,95,250,95)+L(160,15,160,175)+`<circle cx='160' cy='95' r='70' class='s'/><line x1='160' y1='95' x2='${px}' y2='${py}' class='c'/><circle cx='${px}' cy='${py}' r='5' style='fill:var(--ink)'/>`+(Math.abs(n)>.05?A(px,95,px,py,'sinθ',px+6,(95+py)/2):'')+(Math.abs(c)>.05?A(160,95,px,95,'cosθ',(160+px)/2-12,95+(n>0?14:-6)):'')+T(`θ = ${(th*180/Math.PI).toFixed(0)}°`,10,28)+T(`sin = ${n.toFixed(2)}`,10,48)+T(`cos = ${c.toFixed(2)}`,10,68)+T(`sin² + cos² = ${(n*n+c*c).toFixed(2)}`,10,88)}},
+quad:{ctl:[['a','係數 a',-3,3,.5,1],['b','係數 b',-6,6,.5,-2],['c','係數 c',-6,6,.5,-3]],
+ro:p=>{const d=p.b*p.b-4*p.a*p.c;if(!p.a)return 'a 不能是 0，否則就不是二次方程式了';return d>0?`判別式 ${d} 大於 0，有兩個解：x = ${((-p.b-Math.sqrt(d))/(2*p.a)).toFixed(2)} 和 ${((-p.b+Math.sqrt(d))/(2*p.a)).toFixed(2)}，就是拋物線穿過 x 軸的兩點`:d==0?`判別式 0，只有一個解 x = ${(-p.b/(2*p.a)).toFixed(2)}，拋物線剛好碰到 x 軸`:`判別式 ${d} 小於 0，沒有實數解，拋物線沒有碰到 x 軸`},
+f:p=>{const d=p.b*p.b-4*p.a*p.c;let r='';if(p.a&&d>=0)[-1,1].forEach(q=>{const x=(-p.b+q*Math.sqrt(d))/(2*p.a);r+=`<circle cx='${160+28*x}' cy='100' r='5' style='fill:var(--pen)'/>`});
+return L(10,100,310,100)+L(160,10,160,185)+`<polyline points='${pts(x=>[160+28*x,100-7*(p.a*x*x+p.b*x+p.c)],-5.4,5.4,.1)}' class='c'/>`+r+T(`y = ${p.a}x² + ${p.b}x + ${p.c}`,12,24)}},
+deriv:{ctl:[['x0','切點位置 x₀',-1.5,1.5,.1,.5]],
+ro:p=>`以 f(x) = x² 為例，切線斜率 f′(x₀) = 2x₀ = ${(2*p.x0).toFixed(1)}。h 越小，割線斜率 (f(x₀+h) − f(x₀))/h 越接近它。`,
+f:(p,s,dt)=>{s.t=(s.t||0)+dt;const h=1.5*Math.pow(.5,(s.t%6)*1.2),x0=p.x0,m=2*x0+h,X=x=>160+65*x,Y=y=>170-30*y,y0=x0*x0;
+return L(10,170,310,170)+`<polyline points='${pts(x=>[X(x),Y(x*x)],-2,2,.05)}' class='c'/><line x1='${X(-2)}' y1='${Y(y0-2*x0*(2+x0))}' x2='${X(2)}' y2='${Y(y0+2*x0*(2-x0))}' class='s' stroke-dasharray='5 4'/><line x1='${X(-2)}' y1='${Y(y0+m*(-2-x0))}' x2='${X(2)}' y2='${Y(y0+m*(2-x0))}' class='f'/><circle cx='${X(x0)}' cy='${Y(y0)}' r='5' style='fill:var(--ink)'/><circle cx='${X(x0+h)}' cy='${Y((x0+h)**2)}' r='5' style='fill:var(--pen)'/>`+T(`h = ${h.toFixed(3)}`,12,24)+T(`割線斜率 ${m.toFixed(3)}`,12,44)+T(`切線斜率 ${(2*x0).toFixed(2)}`,12,64)}},
+integ:{ctl:[['b','積分上限 b',.5,2,.1,1.5]],
+ro:p=>`以 f(x) = x² 從 0 積到 b 為例，精確面積 = b³/3 = ${(p.b**3/3).toFixed(3)}。長條切得越細，面積總和越接近這個值。`,
+f:(p,s,dt)=>{s.t=(s.t||0)+dt;const n=1+Math.floor((s.t*3)%30),w=p.b/n,X=x=>40+100*x,Y=y=>170-35*y;let sum=0,r='';for(let i=0;i<n;i++){const y=((i+1)*w)**2;sum+=y*w;r+=`<rect x='${X(i*w)}' y='${Y(y)}' width='${100*w}' height='${35*y}' style='fill:var(--pen);opacity:.25;stroke:var(--ink);stroke-width:.5'/>`}
+return L(30,170,300,170)+L(40,15,40,170)+r+`<polyline points='${pts(x=>[X(x),Y(x*x)],0,p.b,.05)}' class='c'/>`+T(`長條數 n = ${n}`,150,28)+T(`面積總和 ${sum.toFixed(3)}`,150,48)}},
+pyth:{ctl:[['a','邊 a',1,5,.5,3],['b','邊 b',1,5,.5,4]],
+ro:p=>`a² + b² = ${p.a*p.a} + ${p.b*p.b} = ${p.a*p.a+p.b*p.b}，所以斜邊 c = ${Math.hypot(p.a,p.b).toFixed(2)}。兩個小正方形的面積加起來，剛好等於大正方形的面積。`,
+f:p=>{const u=10,ax=p.a*u,bx=p.b*u,O=[110,120],B=[110+bx,120],A0=[110,120-ax],q=(P,Q,R,S)=>`<polygon points='${P} ${Q} ${R} ${S}' class='b'/>`;
+return q(O,[110-ax,120],[110-ax,120-ax],A0)+q(O,B,[110+bx,120+bx],[110,120+bx])+q(B,A0,[A0[0]+ax,A0[1]-bx],[B[0]+ax,B[1]-bx])+`<polygon points='${O} ${B} ${A0}' style='fill:var(--panel);stroke:var(--ink);stroke-width:1.6'/>`+T(`a² = ${p.a*p.a}`,110-ax+4,120-ax/2)+T(`b² = ${p.b*p.b}`,114,120+bx/2)+T(`c² = ${p.a*p.a+p.b*p.b}`,210,170)}}
+};
+Object.assign(SC,{
+motion:{ctl:[['v','初速度（m/s）',0,20,1,4],['a','加速度（m/s²）',-5,8,0.5,2],['t','時間（s）',1,8,0.5,4]],ro:p=>`末速度 v = v₀ + at = ${(p.v+p.a*p.t).toFixed(2)} m/s；若以初速度 ${p.v} m/s、加速度 ${p.a} m/s² 運動 ${p.t} 秒，位移可由速度－時間圖下面積理解。`,f:(p,s)=>{const end=p.v+p.a*p.t,pts0=pts(x=>[35+260*x/p.t,150-5*(p.v+p.a*x)],0,p.t,.1);return L(35,150,300,150)+L(35,15,35,160)+`<polyline points="${pts0}" class="c"/>`+L(35,150,295,150)+T('時間',270,175)+T(`v = ${end.toFixed(1)} m/s`,125,25)}},
+fall:{ctl:[['t','下落時間（s）',0.5,5,0.5,2],['g','重力加速度（m/s²）',8,10,.5,9.8]],ro:p=>`下落距離 h = ½gt² = ${(0.5*p.g*p.t*p.t).toFixed(2)} m（由靜止釋放、忽略空氣阻力）。`,f:(p,s,dt)=>{s.t=(s.t||0)+dt;const q=(s.t%2)/2,y=25+q*115;return L(30,155,290,155)+L(65,15,65,160)+L(65,25,65,y)+`<circle cx="65" cy="${y}" r="7" class="b"/>`+A(85,25,85,y,'h',92,(25+y)/2)+T(`h = ${(0.5*p.g*p.t*p.t).toFixed(1)} m`,130,35)}},
+energy2:{ctl:[['h','高度（m）',1,20,1,10],['v','速度（m/s）',0,20,1,8]],ro:p=>`以 1 kg 物體、g = 10 m/s²：位能 U = ${(10*p.h).toFixed(1)} J，動能 K = ${(0.5*p.v*p.v).toFixed(1)} J；此示意比較兩種能量，不代表任意設定都滿足總能量守恆。`,f:p=>{const u=Math.min(100,5*p.h),k=Math.min(100,.5*p.v*p.v);return L(45,155,290,155)+`<rect x="75" y="${155-u}" width="55" height="${u}" class="b"/><rect x="190" y="${155-k}" width="55" height="${k}" class="s"/>`+T('位能 U',72,175)+T('動能 K',188,175)}},
+float:{ctl:[['rho','液體密度（kg/m³）',500,1500,50,1000],['v','排開體積（m³）',0.1,1,0.1,.5]],ro:p=>`浮力 Fᴮ = ρgV = ${(p.rho*9.8*p.v).toFixed(1)} N。排開液體體積或液體密度增加，浮力就增加。`,f:(p,s,dt)=>{s.t=(s.t||0)+dt;const y=65+12*Math.sin(s.t*1.5);return L(20,105,300,105)+`<path d="M20 105 Q45 100 70 105 T120 105 T170 105 T220 105 T270 105 T320 105 L320 180 L20 180Z" style="fill:var(--pen);opacity:.16"/><rect x="130" y="${y}" width="60" height="60" class="b"/>`+A(160,y,160,y-35,'浮力',168,y-25)+A(160,y+60,160,y+88,'重力',168,y+85)}},
+heat2:{ctl:[['m','質量（kg）',0.5,5,0.5,1],['dt','溫度變化（°C）',5,80,5,30]],ro:p=>`以水的比熱 c = 4200 J/(kg·°C) 估算，Q = mcΔT = ${(p.m*4200*p.dt).toFixed(0)} J。`,f:(p,s,dt)=>{s.t=(s.t||0)+dt;const h=25+Math.min(100,p.dt);return L(35,155,290,155)+L(35,20,35,155)+`<rect x="85" y="${155-h}" width="95" height="${h}" style="fill:var(--pen);opacity:.35;stroke:var(--ink)"/>`+T(`ΔT = ${p.dt} °C`,195,55)+T(`Q = ${(p.m*4200*p.dt).toFixed(0)} J`,195,78)}},
+wave2:{ctl:[['f','頻率（Hz）',1,8,0.5,2],['lam','波長（m）',0.5,4,0.5,2]],ro:p=>`波速 v = fλ = ${(p.f*p.lam).toFixed(2)} m/s。頻率固定時，波長越長，波速越快。`,f:(p,s,dt)=>{s.t=(s.t||0)+dt;return L(20,95,300,95)+`<polyline points="${pts(x=>[20+280*x,95-42*Math.sin(2*Math.PI*(x*p.f-s.t))],0,1,.01)}" class="c"/>`+A(50,145,50+Math.min(220,p.lam*55),145,'λ',90,165)+T(`v = ${(p.f*p.lam).toFixed(1)} m/s`,190,25)}},
+circuit:{ctl:[['r1','電阻 R₁（Ω）',1,30,1,10],['r2','電阻 R₂（Ω）',1,30,1,20]],ro:p=>`串聯總電阻 ${(p.r1+p.r2).toFixed(1)} Ω；並聯總電阻 ${(p.r1*p.r2/(p.r1+p.r2)).toFixed(2)} Ω。相同電阻並聯後，總電阻會小於任一單個電阻。`,f:p=>L(30,55,290,55)+L(30,135,290,135)+`<rect x="85" y="35" width="45" height="40" class="b"/><rect x="190" y="35" width="45" height="40" class="b"/><path d="M85 135 V95 H235 V135" class="c"/><rect x="130" y="75" width="45" height="40" class="b"/>`+T(`R₁ ${p.r1}Ω`,80,25)+T(`R₂ ${p.r2}Ω`,190,25)},
+sequence:{ctl:[['a','首項 a₁',1,10,1,2],['r','公差／公比',1,4,0.5,2],['n','項數 n',2,8,1,5]],ro:p=>`等差第 n 項 = ${(p.a+(p.n-1)*p.r).toFixed(2)}；等比第 n 項 = ${(p.a*Math.pow(p.r,p.n-1)).toFixed(2)}。請依題目判斷使用公差或公比。`,f:p=>{let z='';for(let i=0;i<p.n;i++){const v=p.a*Math.pow(p.r,i);z+=`<rect x="${35+i*32}" y="${150-Math.min(115,v*4)}" width="20" height="${Math.min(115,v*4)}" class="b"/>`}return L(25,150,300,150)+z+T(`第 ${p.n} 項`,230,25)}},
+triangle:{ctl:[['a','角 α（°）',10,80,5,30],['b','角 β（°）',10,80,5,45]],ro:p=>`α + β = ${p.a+p.b}°；sin(α+β) = ${(Math.sin((p.a+p.b)*Math.PI/180)).toFixed(3)}。`,f:p=>{const a=p.a*Math.PI/180,b=p.b*Math.PI/180;return L(25,145,295,145)+L(35,145,35,20)+`<polyline points="${pts(x=>[35+260*x,90-45*Math.sin(2*Math.PI*x+a)],0,1,.02)}" class="s"/><polyline points="${pts(x=>[35+260*x,90-45*Math.sin(2*Math.PI*x+a+b)],0,1,.02)}" class="c"/>`+T(`α=${p.a}° β=${p.b}°`,110,25)}},
+probdata:{ctl:[['good','有利結果數',1,10,1,3],['total','全部等可能結果數',2,20,1,10]],ro:p=>p.good>p.total?'有利結果數不能大於全部結果數。':`P(A) = ${p.good}/${p.total} = ${(p.good/p.total*100).toFixed(1)}%。`,f:p=>{const pct=Math.min(1,p.good/p.total);return `<circle cx="160" cy="95" r="58" fill="none" stroke="var(--line)" stroke-width="22"/><circle cx="160" cy="95" r="58" fill="none" stroke="var(--pen)" stroke-width="22" stroke-dasharray="${364*pct} 364" transform="rotate(-90 160 95)"/>`+T(`${(pct*100).toFixed(0)}%`,140,100)+T('機率',145,125)}},
+curve:{ctl:[['n','指數 n',1,5,1,2],['x','x 值',0.5,3,0.5,2]],ro:p=>`函數 y = xⁿ = ${Math.pow(p.x,p.n).toFixed(2)}。冪次微分為 n·xⁿ⁻¹ = ${(p.n*Math.pow(p.x,p.n-1)).toFixed(2)}；n≠−1 時反微分為 xⁿ⁺¹/(n+1)+C。`,f:p=>{const max=Math.max(4,Math.pow(3,p.n));return L(25,150,300,150)+L(35,15,35,160)+`<polyline points="${pts(x=>[35+85*x,150-125*Math.pow(x,p.n)/max],0,3,.05)}" class="c"/>`+A(35+85*p.x,150-125*Math.pow(p.x,p.n)/max,35+85*p.x,150-125*Math.pow(p.x,p.n)/max-30,'y',45+85*p.x,120-125*Math.pow(p.x,p.n)/max)+T(`x=${p.x}, y=${Math.pow(p.x,p.n).toFixed(2)}`,145,25)}},
+logscene:{ctl:[['x','真數 x',1,10,1,4],['n','指數 n',1,5,1,2]],ro:p=>`logₐ(xⁿ) = n logₐx。以底數 10 為例：${p.n} log₁₀(${p.x}) = ${(p.n*Math.log10(p.x)).toFixed(3)}。`,f:p=>L(25,150,300,150)+L(35,15,35,160)+`<polyline points="${pts(x=>[35+260*x,150-110*Math.log10(1+9*x)],0,1,.02)}" class="c"/>`+T(`log₁₀(${p.x}^${p.n})`,150,30)}
+});
+Object.assign(DM,{
+'avgvel-0':['motion'],'accel-0':['motion'],'freefall-0':['fall'],'momentum-0':['motion'],'impulse-0':['motion'],
+'energy-0':['energy2'],'buoy-0':['float'],'heat-0':['heat2'],'wave-0':['wave2'],'period-0':['wave2'],
+'seriesr-0':['circuit'],'parallelr-0':['circuit'],'arith-0':['sequence'],'geoseq-0':['sequence'],
+'sine-0':['triangle'],'trigadd-0':['triangle'],'logpower-0':['logscene'],'prob-0':['probdata'],'mean-0':['probdata'],
+'vertex-0':['quad'],'powerderiv-0':['curve'],'intpower-0':['curve']
+});
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const pp=(P,u)=>{let t=0;const l=[];for(let i=0;i<P.length-1;i++){const d=Math.hypot(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1]);l.push(d);t+=d}let d=(((u%1)+1)%1)*t;for(let i=0;i<l.length;i++){if(d<=l[i]){const k=d/l[i];return[P[i][0]+(P[i+1][0]-P[i][0])*k,P[i][1]+(P[i+1][1]-P[i][1])*k]}d-=l[i]}return P[0]};
+const dots=(P,n,u)=>{let o='';for(let i=0;i<n;i++){const q=pp(P,u+i/n);o+=`<circle cx='${q[0].toFixed(1)}' cy='${q[1].toFixed(1)}' r='3.2' style='fill:var(--pen)'/>`}return o};
+Object.assign(SC,{
+motion:{ctl:[['v','初速度（m/s）',0,20,1,4],['a','加速度（m/s²）',-5,8,.5,2],['t','時間（s）',1,8,.5,4]],
+ro:p=>`末速度 v = v₀ + at = ${(p.v+p.a*p.t).toFixed(2)} m/s，位移 x = v₀t + ½at² = ${(p.v*p.t+.5*p.a*p.t*p.t).toFixed(2)} m。位移就是速度－時間圖下方的面積。`,
+f:(p,s,dt)=>{s.t=((s.t||0)+dt)%(p.t+1);const tau=Math.min(s.t,p.t),ve=p.v+p.a*p.t,lo=Math.min(0,p.v,ve),hi=Math.max(1,p.v,ve),X=x=>35+250*x/p.t,Y=v=>150-115*(v-lo)/(hi-lo),vt=p.v+p.a*tau,xt=p.v*tau+.5*p.a*tau*tau;
+return L(35,Y(0),295,Y(0))+L(35,15,35,160)+`<polygon points='${X(0)},${Y(0)} ${pts(x=>[X(x),Y(p.v+p.a*x)],0,tau,.05)} ${X(tau)},${Y(0)}' style='fill:var(--pen);opacity:.25'/><polyline points='${pts(x=>[X(x),Y(p.v+p.a*x)],0,p.t,.1)}' class='c'/><circle cx='${X(tau)}' cy='${Y(vt)}' r='5' style='fill:var(--pen)'/>`+T(`t = ${tau.toFixed(1)} s`,45,28)+T(`v = ${vt.toFixed(1)} m/s`,45,48)+T(`位移 = ${xt.toFixed(1)} m`,170,28)}},
+fall:{ctl:[['t','下落時間（s）',.5,5,.5,2],['g','重力加速度（m/s²）',8,10,.5,9.8]],
+ro:p=>`下落距離 h = ½gt² = ${(.5*p.g*p.t*p.t).toFixed(2)} m，落地速度 v = gt = ${(p.g*p.t).toFixed(1)} m/s（由靜止釋放、忽略空氣阻力）。灰點每 0.25 秒留一個，間距越來越大，代表越落越快。`,
+f:(p,s,dt)=>{s.t=((s.t||0)+dt)%(p.t+1);const tau=Math.min(s.t,p.t),H=.5*p.g*p.t*p.t,Y=h=>25+115*h/H,h=.5*p.g*tau*tau,v=p.g*tau,len=45*v/(p.g*p.t);let g='';for(let k=1;k*.25<=tau;k++)g+=`<circle cx='65' cy='${Y(.5*p.g*(k*.25)**2)}' r='4' style='fill:var(--ink);opacity:.25'/>`;
+return L(30,155,290,155)+L(65,20,65,160)+g+`<circle cx='65' cy='${Y(h)}' r='8' class='b'/>`+(len>3?A(90,Y(h),90,Y(h)+len,'v',97,Y(h)+len):'')+T(`h = ${h.toFixed(1)} m`,150,40)+T(`v = ${v.toFixed(1)} m/s`,150,62)}},
+energy2:{ctl:[['h','起始高度（m）',1,20,1,10],['v','向下初速（m/s）',0,20,1,0]],
+ro:p=>`以 1 kg、g = 10 m/s² 為例：總力學能 E = U + K = ${(10*p.h+.5*p.v*p.v).toFixed(1)} J。下落時位能 U 減少、動能 K 增加，兩者的和保持不變（忽略空氣阻力）。`,
+f:(p,s,dt)=>{const E=10*p.h+.5*p.v*p.v,T0=(-p.v+Math.sqrt(p.v*p.v+20*p.h))/10;s.t=((s.t||0)+dt)%(T0+.9);const tau=Math.min(s.t,T0),h=Math.max(0,p.h-p.v*tau-5*tau*tau),U=10*h,K=E-U,sc=100/E;
+return L(25,155,300,155)+L(60,20,60,155)+`<circle cx='60' cy='${155-125*h/p.h}' r='8' class='b'/><rect x='150' y='${155-U*sc}' width='40' height='${U*sc}' class='b'/><rect x='215' y='${155-K*sc}' width='40' height='${K*sc}' style='fill:var(--pen);opacity:.5;stroke:var(--ink)'/><line x1='140' y1='55' x2='265' y2='55' class='s' stroke-dasharray='4 4'/>`+T('位能 U',146,175)+T('動能 K',212,175)+T(`E = ${E.toFixed(0)} J`,150,46)}},
+float:{ctl:[['rho','液體密度（kg/m³）',500,1500,50,1000],['v','浸入的體積（m³）',.1,1,.1,.5]],
+ro:p=>{const B=p.rho*9.8*p.v;return `浮力 Fᴮ = ρgV = ${B.toFixed(0)} N；物體重 W = 3000 N。`+(B>3000?'浮力大於重力，物體會浮起來。':B<3000?'浮力小於重力，物體會沉下去。':'兩力相等，物體懸浮。')},
+f:(p,s,dt)=>{s.t=((s.t||0)+dt)%4.5;const e=ease(clamp(s.t/2.2,0,1)),sub=p.v*e,B=p.rho*9.8*sub,y=45+60*sub,len=Math.min(80,B*.01);
+return `<rect x='20' y='105' width='280' height='80' style='fill:var(--pen);opacity:.14'/>`+L(20,105,300,105)+`<rect x='130' y='${y}' width='60' height='60' class='b'/>`+(len>3?A(160,y+30,160,y+30-len,'浮力',168,y+30-len+6):'')+A(160,y+30,160,y+60,'重力',168,y+62)+T(`浸入 ${(sub*100).toFixed(0)}%`,215,30)+T(`浮力 ${B.toFixed(0)} N`,215,50)}},
+heat2:{ctl:[['m','質量（kg）',.5,5,.5,1],['dt','溫度變化（°C）',5,80,5,30]],
+ro:p=>`以水的比熱 c = 4200 J/(kg·°C) 估算，Q = mcΔT = ${(p.m*4200*p.dt).toFixed(0)} J。質量越大、升溫越多，需要的熱量就越多。`,
+f:(p,s,dt)=>{s.t=((s.t||0)+dt)%5;const q=ease(clamp(s.t/3.5,0,1)),T1=20+p.dt*q,Q=p.m*4200*p.dt*q,w=20+p.m*16,th=110*(T1-20)/80;let fl='';for(let i=0;i<3;i++){const x=90+i*40,hh=14+6*Math.sin(s.t*9+i*2);fl+=`<path d='M${x-10},180 Q${x},${180-hh*2} ${x+10},180Z' style='fill:var(--pen);opacity:.7'/>`}
+return L(60,150,200,150)+`<rect x='70' y='${150-w}' width='120' height='${w}' style='fill:var(--pen);opacity:${.15+.35*q}'/><path d='M70,50V150H190V50' class='s'/>`+fl+`<rect x='235' y='30' width='14' height='110' class='s'/><rect x='235' y='${140-th}' width='14' height='${th}' style='fill:var(--pen)'/>`+T(`T = ${T1.toFixed(0)} °C`,205,24)+T(`Q = ${Q.toFixed(0)} J`,205,168)}},
+wave2:{ctl:[['f','頻率（Hz）',1,8,.5,2],['lam','波長（m）',.5,4,.5,2]],
+ro:p=>`波速 v = fλ = ${(p.f*p.lam).toFixed(2)} m/s。畫面為慢動作（0.15 倍）：波向右傳，但每個介質粒子（紅點）只在原地上下振動。`,
+f:(p,s,dt)=>{s.t=(s.t||0)+dt;const ph=p.f*s.t*.15,lp=70*p.lam,Y=x=>95-42*Math.sin(2*Math.PI*(x/lp-ph)),xc=((.25+ph)%1)*lp;
+return L(20,95,300,95)+`<polyline points='${pts(x=>[20+x,Y(x)],0,280,2)}' class='c'/><circle cx='160' cy='${Y(140)}' r='5' style='fill:var(--pen)'/>`+(xc+lp<=270?A(20+xc,150,20+xc+lp,150,'λ',20+xc+lp/2-3,168):'')+T(`v = ${(p.f*p.lam).toFixed(1)} m/s`,190,25)}},
+circuit:{ctl:[['r1','電阻 R₁（Ω）',1,30,1,10],['r2','電阻 R₂（Ω）',1,30,1,20]],
+ro:p=>`電池 12 V：串聯總電阻 ${(p.r1+p.r2).toFixed(1)} Ω，電流 ${(12/(p.r1+p.r2)).toFixed(2)} A；並聯總電阻 ${(p.r1*p.r2/(p.r1+p.r2)).toFixed(2)} Ω，總電流 ${(12*(1/p.r1+1/p.r2)).toFixed(2)} A。圓點移動越快，代表電流越大。`,
+f:(p,s,dt)=>{s.u=s.u||[0,0,0];[12/(p.r1+p.r2),12/p.r1,12/p.r2].forEach((i,k)=>s.u[k]=(s.u[k]+dt*i*.12)%1);
+return `<path d='M30,70V20H290V70Z' class='s'/><rect x='85' y='10' width='45' height='20' class='b'/><rect x='190' y='10' width='45' height='20' class='b'/><rect x='24' y='38' width='12' height='14' class='b'/>`+L(60,125,60,165)+L(260,125,260,165)+L(60,125,260,125)+L(60,165,260,165)+`<rect x='130' y='115' width='60' height='20' class='b'/><rect x='130' y='155' width='60' height='20' class='b'/><rect x='54' y='138' width='12' height='14' class='b'/>`+dots([[30,70],[30,20],[290,20],[290,70],[30,70]],7,s.u[0])+dots([[60,125],[260,125]],7,s.u[1])+dots([[60,165],[260,165]],7,s.u[2])+T(`R₁ ${p.r1}Ω`,88,50)+T(`R₂ ${p.r2}Ω`,192,50)+T('串聯',255,52)+T('並聯',265,148)+T(`${p.r1}Ω`,145,111)+T(`${p.r2}Ω`,145,189)}},
+sequence:{ctl:[['a','首項 a₁',1,10,1,2],['r','公差／公比',1,4,.5,2],['n','項數 n',2,8,1,5]],
+ro:p=>`等差第 n 項 = ${(p.a+(p.n-1)*p.r).toFixed(2)}；等比第 n 項 = ${(p.a*Math.pow(p.r,p.n-1)).toFixed(2)}。上排每次加固定數，下排每次乘固定數，後者成長得快得多。`,
+f:(p,s,dt)=>{s.t=((s.t||0)+dt)%(p.n*.5+2);const A1=Array.from({length:p.n},(_,i)=>p.a+i*p.r),G1=Array.from({length:p.n},(_,i)=>p.a*Math.pow(p.r,i)),m1=Math.max(...A1),m2=Math.max(...G1),bar=(a,m,y0,i)=>{const h=ease(clamp(s.t*2-i,0,1))*60*a[i]/m;return `<rect x='${35+i*32}' y='${y0-h}' width='22' height='${h}' class='b'/>`};let o='';for(let i=0;i<p.n;i++)o+=bar(A1,m1,80,i)+bar(G1,m2,170,i);
+return L(25,80,300,80)+L(25,170,300,170)+o+T('等差',30,18)+T('等比',30,118)}},
+triangle:{ctl:[['a','角 α（°）',10,80,5,30],['b','角 β（°）',10,80,5,45]],
+ro:p=>{const a=p.a*Math.PI/180,b=p.b*Math.PI/180;return `sin(α+β) = ${Math.sin(a+b).toFixed(3)}，sinα cosβ + cosα sinβ = ${(Math.sin(a)*Math.cos(b)+Math.cos(a)*Math.sin(b)).toFixed(3)}，兩者相等。動畫中的紅弧是 β 逐漸張開的過程。`},
+f:(p,s,dt)=>{s.t=((s.t||0)+dt)%4;const a=p.a*Math.PI/180,b=p.b*Math.PI/180,th=a+b*ease(clamp(s.t/2.5,0,1)),px=120+70*Math.cos(th),py=100-70*Math.sin(th),bb=th-a,arc=(r,t0,t1)=>`M${120+r*Math.cos(t0)},${100-r*Math.sin(t0)}A${r},${r} 0 0 0 ${120+r*Math.cos(t1)},${100-r*Math.sin(t1)}`;
+return L(30,100,210,100)+L(120,20,120,180)+`<circle cx='120' cy='100' r='70' class='s'/><path d='${arc(28,0,a)}' class='s'/><path d='${arc(40,a,th)}' class='f'/><line x1='120' y1='100' x2='${120+70*Math.cos(a)}' y2='${100-70*Math.sin(a)}' class='s' stroke-dasharray='4 4'/><line x1='120' y1='100' x2='${px}' y2='${py}' class='c'/><circle cx='${px}' cy='${py}' r='5' style='fill:var(--ink)'/>`+L(px,100,px,py)+T(`sinθ = ${Math.sin(th).toFixed(3)}`,215,60)+T('= sinα cosβ′',215,82)+T('+ cosα sinβ′',215,102)+T(`β′ = ${(bb*180/Math.PI).toFixed(0)}°`,215,128)}},
+probdata:{ctl:[['good','有利結果數',1,10,1,3],['total','全部等可能結果數',2,20,1,10]],
+ro:p=>p.good>p.total?'有利結果數不能大於全部結果數。':`理論機率 P(A) = ${p.good}/${p.total} = ${(p.good/p.total*100).toFixed(1)}%。試驗次數越多，實驗得到的頻率越接近它（大數法則）。`,
+f:(p,s,dt)=>{const pr=Math.min(1,p.good/p.total);if(s.k!==pr){s.k=pr;s.n=0;s.h=0;s.hist=[];s.acc=0;s.last=[];s.w=0}s.acc+=dt*20;while(s.acc>=1&&s.n<500){s.acc--;const hit=Math.random()<pr?1:0;s.n++;s.h+=hit;s.hist.push(s.h/s.n);s.last.push(hit);if(s.last.length>60)s.last.shift()}if(s.n>=500){s.w+=dt;if(s.w>2)s.k=null}
+let o='';s.last.forEach((hit,i)=>{o+=`<circle cx='${20+(i%20)*9}' cy='${20+Math.floor(i/20)*9}' r='3.4' style='fill:${hit?'var(--pen)':'var(--line)'}'/>`});const X=i=>150+160*i/500,Y=v=>170-100*v;
+return o+L(150,170,310,170)+L(150,70,150,170)+`<line x1='150' y1='${Y(pr)}' x2='310' y2='${Y(pr)}' class='s' stroke-dasharray='4 4'/><polyline points='${s.hist.filter((_,i)=>i%2==0).map((v,i)=>X(i*2+1).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}' class='c'/>`+T(`n = ${s.n}`,20,70)+T(`頻率 ${(s.n?s.h/s.n:0).toFixed(3)}`,20,92)+T(`理論 ${pr.toFixed(3)}`,20,114)}},
+curve:{ctl:[['n','指數 n',1,5,1,2],['x','標記點 x',.5,3,.5,2]],
+ro:p=>`y = xⁿ 在 x = ${p.x} 的值 = ${Math.pow(p.x,p.n).toFixed(2)}；導數 n·xⁿ⁻¹ = ${(p.n*Math.pow(p.x,p.n-1)).toFixed(2)}；從 0 積到 x 的面積 = xⁿ⁺¹/(n+1) = ${(Math.pow(p.x,p.n+1)/(p.n+1)).toFixed(2)}。游標掃過曲線，同時顯示切線與累積面積。`,
+f:(p,s,dt)=>{s.t=((s.t||0)+dt*.5)%1.4;const x=3*clamp(s.t/1.2,0,1),mx=Math.pow(3,p.n),X=u=>35+85*u,Y=y=>150-120*y/mx,y=Math.pow(x,p.n),m=p.n*Math.pow(x,p.n-1);
+return L(25,150,300,150)+L(35,15,35,160)+`<polygon points='${X(0)},150 ${pts(u=>[X(u),Y(Math.pow(u,p.n))],0,x,.05)} ${X(x)},150' style='fill:var(--pen);opacity:.2'/><polyline points='${pts(u=>[X(u),Y(Math.pow(u,p.n))],0,3,.05)}' class='c'/><line x1='${X(x-.7)}' y1='${Y(y-m*.7)}' x2='${X(x+.7)}' y2='${Y(y+m*.7)}' class='f'/><circle cx='${X(x)}' cy='${Y(y)}' r='5' style='fill:var(--ink)'/><circle cx='${X(p.x)}' cy='${Y(Math.pow(p.x,p.n))}' r='4' style='fill:none;stroke:var(--pen);stroke-width:2'/>`+T(`x = ${x.toFixed(2)}`,150,24)+T(`斜率 ${m.toFixed(2)}`,150,44)+T(`面積 ${(Math.pow(x,p.n+1)/(p.n+1)).toFixed(2)}`,150,64)}},
+logscene:{ctl:[['x','真數 x',2,10,1,4],['n','指數 n',1,5,1,2]],
+ro:p=>`log₁₀(xⁿ) = n·log₁₀x。以 x = ${p.x}、n = ${p.n} 為例：${p.n} × ${Math.log10(p.x).toFixed(3)} = ${(p.n*Math.log10(p.x)).toFixed(3)}。指數 n 可以「搬」到前面，變成 n 倍。`,
+f:(p,s,dt)=>{s.t=((s.t||0)+dt)%(p.n*.7+2.8);const u=Math.log10(p.x)*50,k=Math.min(p.n,s.t/.7),r=ease(clamp((s.t-p.n*.7)/.8,0,1));let o='';for(let i=0;i<p.n;i++){const q=clamp(k-i,0,1);if(q>0)o+=`<rect x='${30+i*u}' y='70' width='${u*ease(q)}' height='30' class='b'/>`}
+return o+T('log₁₀x 一段一段接起來',30,58)+`<rect x='30' y='135' width='${p.n*u*r}' height='30' style='fill:var(--pen);opacity:.35;stroke:var(--ink)'/>`+T(`log₁₀(x^${p.n}) = ${(p.n*Math.log10(p.x)).toFixed(3)}`,30,125)+T(`每段 ${Math.log10(p.x).toFixed(3)}`,30,186)}}
+});
+{const qf=SC.quad.f;SC.quad.f=(p,s,dt)=>{s.t2=(s.t2||0)+dt*.12;const x=-5+10*(s.t2%1),y=p.a*x*x+p.b*x+p.c;return qf(p,s,dt)+`<line x1='${160+28*x}' y1='100' x2='${160+28*x}' y2='${100-7*y}' class='f'/><circle cx='${160+28*x}' cy='${100-7*y}' r='5' style='fill:var(--ink)'/>`+T(`x = ${x.toFixed(1)}，y = ${y.toFixed(1)}`,12,44)}}
+
+Object.assign(GR,{geo_kepler1:'高二',geo_kepler2:'高二',geo_moon:'國三',geo_season:'國二',geo_rot:'國一'});
+D.push(
+{id:'geo_kepler1',subj:'地科',lv:'中等',name:'克卜勒第一定律（橢圓軌道）',tex:r`r_1+r_2=2a`,sym:[[r`r_1,\ r_2`,'行星到橢圓兩個焦點的距離'],[r`a`,'橢圓的半長軸'],[r`e`,'離心率，0 是正圓，越接近 1 越扁']],use:[['行星軌道','行星繞太陽的軌道是橢圓，太陽在其中一個焦點上'],['彗星','離心率很大的橢圓軌道，近日點與遠日點差很多']]},
+{id:'geo_kepler2',subj:'地科',lv:'中等',name:'克卜勒第二定律（等面積）',tex:r`\frac{\Delta A}{\Delta t}=\text{const}`,sym:[[r`\Delta A`,'行星與太陽連線，在這段時間掃過的面積'],[r`\Delta t`,'經過的時間']],use:[['近日點跑得快','離太陽近時行星速度快，離太陽遠時速度慢'],['地球的半年長短','地球在 7 月接近遠日點，北半球夏半年比冬半年稍長']]},
+{id:'geo_moon',subj:'地科',lv:'基礎',name:'月相與朔望月',tex:r`T_{syn}\approx 29.5\ \mathrm{d}`,sym:[[r`T_{syn}`,'月相循環一次所需的時間，稱為朔望月']],use:[['農曆','農曆以月相的週期當作一個月'],['潮汐','新月與滿月時，日、月、地大致排成一線，潮差較大']]},
+{id:'geo_season',subj:'地科',lv:'基礎',name:'四季與地軸傾角',tex:r`\sin\delta=\sin\varepsilon\,\sin\lambda`,sym:[[r`\delta`,'太陽直射點的緯度（太陽赤緯）'],[r`\varepsilon`,'地軸傾角，約 23.4°'],[r`\lambda`,'太陽黃經：春分 0°、夏至 90°、秋分 180°、冬至 270°']],use:[['四季','地軸傾斜，讓兩個半球接受的日照隨季節改變'],['日照長短','夏半年白天長，冬半年白天短']]},
+{id:'geo_rot',subj:'地科',lv:'基礎',name:'地球自轉與晝夜',tex:r`\omega=\frac{360^\circ}{24\ \mathrm{h}}=15^\circ/\mathrm{h}`,sym:[[r`\omega`,'自轉角速度，每小時轉 15°']],use:[['晝夜交替','自轉讓同一地點輪流面向太陽與背向太陽'],['時區','經度每差 15°，當地時間約差 1 小時']]}
+);
+Object.assign(DM,{'geo_kepler-s':['kepler3'],'geo_kepler1-s':['kepler1'],'geo_kepler2-s':['kepler2'],'geo_moon-s':['moon'],'geo_season-s':['season'],'geo_rot-s':['rot'],'geo_tide-s':['tide']});
+const kE=(e,M)=>{let E=M;for(let i=0;i<9;i++)E=M+e*Math.sin(E);return E},KT=(e,E,a,b)=>[160+a*Math.cos(E),95-b*Math.sin(E)];
+Object.assign(SC,{
+kepler1:{ctl:[['e','離心率 e',0,.9,.05,.5]],
+ro:p=>`離心率 e = ${p.e}：e = 0 是正圓，越接近 1 越扁。太陽在橢圓的一個焦點上（不在中心），行星到兩個焦點的距離和永遠等於 2a。以半長軸 a = 1 為單位：近日距 1−e = ${(1-p.e).toFixed(2)}，遠日距 1+e = ${(1+p.e).toFixed(2)}。`,
+f:(p,s,dt)=>{s.t=(s.t||0)+dt*.7;const a=85,b=a*Math.sqrt(1-p.e*p.e),c=a*p.e,[x,y]=KT(p.e,kE(p.e,s.t),a,b),sx=160+c,fx=160-c,r1=Math.hypot(x-sx,y-95)/a,r2=Math.hypot(x-fx,y-95)/a;
+return `<ellipse cx='160' cy='95' rx='${a}' ry='${b}' class='s'/>`+L(sx,95,x,y)+`<line x1='${fx}' y1='95' x2='${x}' y2='${y}' class='s' stroke-dasharray='4 4'/><circle cx='${fx}' cy='95' r='3' class='b'/><circle cx='${sx}' cy='95' r='9' style='fill:#f2b632'/><circle cx='${x}' cy='${y}' r='6' style='fill:var(--ink)'/>`+T(`r₁+r₂ = ${(r1+r2).toFixed(2)}`,6,18)+T(`r₁=${r1.toFixed(2)}　r₂=${r2.toFixed(2)}`,6,184)}},
+kepler2:{ctl:[['e','離心率 e',.1,.8,.05,.6]],
+ro:p=>'行星與太陽的連線，在相同時間內掃過的面積相等。近日點附近，面積又寬又短、行星跑得快；遠日點附近，面積又窄又長、行星跑得慢。兩塊紅色區域的面積相同。',
+f:(p,s,dt)=>{s.t=(s.t||0)+dt*.5;const a=85,b=a*Math.sqrt(1-p.e*p.e),sx=160+a*p.e,dM=.2*Math.PI,pos=M=>KT(p.e,kE(p.e,M),a,b),wd=(M0,op)=>{const P=[[sx,95]];for(let k=0;k<=12;k++)P.push(pos(M0-dM*k/12));let A2=0;for(let i=0;i<P.length;i++){const j=(i+1)%P.length;A2+=P[i][0]*P[j][1]-P[j][0]*P[i][1]}return[`<polygon points='${P.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}' style='fill:var(--pen);opacity:${op}'/>`,Math.abs(A2)/2/(Math.PI*a*b)]},w1=wd(s.t,.55),w2=wd(s.t+Math.PI,.3),q=pos(s.t),rr=Math.hypot(q[0]-sx,q[1]-95)/a,v=Math.sqrt(Math.max(0,2/rr-1));
+return `<ellipse cx='160' cy='95' rx='${a}' ry='${b}' class='s'/>`+w1[0]+w2[0]+`<circle cx='${sx}' cy='95' r='9' style='fill:#f2b632'/><circle cx='${q[0]}' cy='${q[1]}' r='6' style='fill:var(--ink)'/>`+T(`速率 ${v.toFixed(2)} 倍`,6,18)+T(`A₁ = ${(w1[1]*100).toFixed(1)}%　A₂ = ${(w2[1]*100).toFixed(1)}%`,6,184)}},
+kepler3:{ctl:[['a','軌道半長軸 a（AU）',.4,6,.1,1.5]],
+ro:p=>`T² ∝ a³：以地球（a = 1 AU，T = 1 年）為基準，T = a^1.5。a = ${p.a} AU → T = ${Math.pow(p.a,1.5).toFixed(2)} 年，T² = ${Math.pow(p.a,3).toFixed(2)}，a³ = ${Math.pow(p.a,3).toFixed(2)}，兩者相等。軌道越大，公轉越慢。`,
+f:(p,s,dt)=>{s.t=(s.t||0)+dt*.25;const sc=14,cx=105,cy=95,T1=Math.pow(p.a,1.5),a1=2*Math.PI*s.t,a2=a1/T1;
+return `<circle cx='${cx}' cy='${cy}' r='${sc}' class='s'/><circle cx='${cx}' cy='${cy}' r='${sc*p.a}' class='s' stroke-dasharray='4 4'/><circle cx='${cx}' cy='${cy}' r='7' style='fill:#f2b632'/><circle cx='${cx+sc*Math.cos(a1)}' cy='${cy-sc*Math.sin(a1)}' r='4' style='fill:#4f8fd6'/><circle cx='${cx+sc*p.a*Math.cos(a2)}' cy='${cy-sc*p.a*Math.sin(a2)}' r='5' style='fill:var(--pen)'/>`+T('地球',212,34)+T('a = 1，T = 1',212,54)+T('你的行星',212,92)+T(`a = ${p.a}`,212,112)+T(`T = ${T1.toFixed(2)} 年`,212,132)+T(`a³ = ${Math.pow(p.a,3).toFixed(2)}`,212,160)}},
+moon:{ctl:[['sp','公轉速度',1,6,1,2]],
+ro:()=>'月球本身不會發光，太陽永遠照亮月球約一半。月球繞地球公轉時，地球、月球、太陽三者的相對方向改變，因此我們從地球看到的亮面比例依序變化：朔（新月）→眉月→上弦→盈凸→望（滿月）→虧凸→下弦→殘月，再回到新月。完整週期約 29.5 天。注意：月相不是地球影子造成的；地球影子遮住月球才是月食。',
+f:(p,s,dt)=>{s.t=(s.t||0)+dt*p.sp*.18;const psi=(((s.t%1)+1)%1)*2*Math.PI,ex=110,R=55,mx=ex-R*Math.cos(psi),my=95+R*Math.sin(psi),cs=Math.cos(psi),nm=['新月','眉月','上弦月','盈凸月','滿月','虧凸月','下弦月','殘月'][Math.round(psi/(Math.PI/4))%8],rx=28*Math.abs(cs),lit=`<path d='M255,67A28,28 0 0 1 255,123A${rx},28 0 0 ${cs>=0?0:1} 255,67Z' style='fill:#f5efd8' ${Math.sin(psi)<0?"transform='translate(510 0) scale(-1 1)'":''}/>`;
+return A(8,55,44,55,'',0,0)+A(8,95,44,95,'',0,0)+A(8,135,44,135,'',0,0)+T('太陽光',6,40)+`<circle cx='${ex}' cy='95' r='${R}' class='s' stroke-dasharray='4 4'/><circle cx='${ex}' cy='95' r='9' style='fill:#4f8fd6'/><circle cx='${mx}' cy='${my}' r='8' style='fill:#2b3442;stroke:var(--ink)'/><path d='M${mx},${my-8}A8,8 0 0 0 ${mx},${my+8}Z' style='fill:#f5efd8'/><circle cx='255' cy='95' r='28' style='fill:#2b3442;stroke:var(--ink)'/>`+lit+T('從地球看',225,52)+T(nm,225,150)+T(`第 ${(psi/(2*Math.PI)*29.5).toFixed(0)} 天`,225,172)}},
+season:{ctl:[['sp','公轉速度',1,6,1,2]],
+ro:()=>'地球公轉時，地軸始終指向同一個方向，傾斜約 23.4°。北半球傾向太陽時是夏季：太陽直射北半球、白天較長；背向太陽時是冬季。右側的日長是以北緯 25° 附近（約台北）估算。',
+f:(p,s,dt)=>{s.t=(s.t||0)+dt*p.sp*.12;const lam=(((s.t%1)+1)%1)*2*Math.PI,eps=23.44*Math.PI/180,del=Math.asin(Math.sin(eps)*Math.sin(lam)),phi=25*Math.PI/180,cx=100,cy=95,R=65,ex=cx-R*Math.cos(lam),ey=cy+R*Math.sin(lam),day=2*Math.acos(clamp(-Math.tan(phi)*Math.tan(del),-1,1))*180/Math.PI/15,deg=lam*180/Math.PI,se=deg<90?'春季':deg<180?'夏季':deg<270?'秋季':'冬季',nm=[[0,'春分'],[90,'夏至'],[180,'秋分'],[270,'冬至']].find(q=>Math.abs(deg-q[0])<7||Math.abs(deg-q[0]-360)<7);
+return `<circle cx='${cx}' cy='${cy}' r='${R}' class='s' stroke-dasharray='4 4'/><circle cx='${cx}' cy='${cy}' r='12' style='fill:#f2b632'/><line x1='${ex}' y1='${ey+16}' x2='${ex}' y2='${ey-16}' class='s'/><circle cx='${ex}' cy='${ey}' r='8' style='fill:#4f8fd6'/>`+T('N',ex+4,ey-18)+T('春分',2,92)+T('夏至',cx-14,186)+T('秋分',cx+R+8,92)+T('冬至',cx-14,18)+T(`北半球${se}`,205,34)+T(`黃經 ${deg.toFixed(0)}°`,205,58)+T(`直射 ${(del*180/Math.PI).toFixed(1)}°`,205,82)+T(`日長 ${day.toFixed(1)} h`,205,106)+(nm?T(nm[1],205,150):'')}},
+rot:{ctl:[['sp','自轉速度',1,6,1,2]],
+ro:()=>'地球約每 24 小時（一個太陽日）自轉一圈，每小時轉 15°。面向太陽的一半是白天，背向太陽的一半是夜晚；觀測者面向太陽正中央時是正午，從夜晚進入白天的邊界是日出，反之是日落。',
+f:(p,s,dt)=>{s.t=(s.t||0)+dt*p.sp*.1;const b=Math.PI+((s.t%1)*2*Math.PI),cx=110,cy=95,R=55,ox=cx+R*Math.cos(b),oy=cy-R*Math.sin(b),hr=((12+((b-Math.PI)/(2*Math.PI))*24)%24+24)%24,hh=Math.floor(hr),mm=Math.floor((hr-hh)*60),pd=n=>String(n).padStart(2,'0');
+return A(6,55,40,55,'',0,0)+A(6,95,40,95,'',0,0)+A(6,135,40,135,'',0,0)+`<circle cx='${cx}' cy='${cy}' r='${R}' style='fill:#4f8fd6;opacity:.85;stroke:var(--ink)'/><path d='M110,40A55,55 0 0 1 110,150Z' style='fill:#000;opacity:.45'/><circle cx='${ox}' cy='${oy}' r='5' style='fill:var(--pen)'/>`+T('日出 6:00',120,34)+T('日落 18:00',112,168)+T('自轉方向：逆時針',60,186)+T('當地時間',190,50)+T(`${pd(hh)}:${pd(mm)}`,190,80)+T(Math.cos(b)<0?'白天':'夜晚',190,110)+T(`轉了 ${(((hr-12+24)%24)*15).toFixed(0)}°`,190,140)}},
+tide:{ctl:[['sp','時間速度',1,6,2]],
+ro:()=>'月球的引力讓地球面向月球與背向月球的兩側海水都隆起。地球自轉時，同一地點每天會經過兩次隆起處，所以一天約有兩次高潮、兩次低潮（相鄰高潮約隔 12 小時 25 分，因為月球也在公轉）。',
+f:(p,s,dt)=>{s.t=(s.t||0)+dt*p.sp*.1;s.h=s.h||[];const b=(s.t%1)*2*Math.PI,cx=95,cy=85,lev=Math.cos(2*b);s.h.push(lev);if(s.h.length>150)s.h.shift();
+return `<polygon points='${pts(t=>[cx+(50+9*Math.cos(2*t))*Math.cos(t),cy-(50+9*Math.cos(2*t))*Math.sin(t)],0,6.3,.1)}' style='fill:#4f8fd6;opacity:.5'/><circle cx='${cx}' cy='${cy}' r='42' style='fill:var(--grid);stroke:var(--ink)'/><circle cx='${cx+42*Math.cos(b)}' cy='${cy-42*Math.sin(b)}' r='5' style='fill:var(--pen)'/><circle cx='275' cy='70' r='9' style='fill:#d9d4c3;stroke:var(--ink)'/>`+T('月球',258,100)+T(lev>.7?'高潮':lev<-.7?'低潮':'漲退中',190,30)+L(110,172,310,172)+`<polyline points='${s.h.map((v,i)=>(110+i*200/150).toFixed(1)+','+(172-12*v).toFixed(1)).join(' ')}' class='c'/>`+T('水位',60,176)}}
+});
+const PL=[['太陽',0,0,'恆星','太陽是太陽系唯一的恆星，直徑約為地球的 109 倍，集中了太陽系約 99.8% 的質量，靠核融合發光發熱。','#f2b632',10],
+['水星',.39,.24,'類地行星（岩質）','離太陽最近、也最小的行星，公轉一圈約 88 天，幾乎沒有大氣，晝夜溫差很大，沒有衛星。','#9b9b9b',3],
+['金星',.72,.615,'類地行星（岩質）','公轉一圈約 225 天，濃厚的二氧化碳大氣造成強烈溫室效應，是表面最熱的行星，自轉方向與多數行星相反。','#e8c27a',4.5],
+['地球',1,1,'類地行星（岩質）','目前已知唯一有生命的行星，公轉一圈約 365.25 天，有 1 顆天然衛星（月球）。','#4f8fd6',4.5],
+['火星',1.52,1.88,'類地行星（岩質）','表面呈紅色，有稀薄的大氣，公轉一圈約 687 天，有 2 顆小衛星。','#d2603a',3.5],
+['木星',5.2,11.86,'類木行星（氣態巨行星）','太陽系最大的行星，有大紅斑和很多衛星，公轉一圈約 11.9 年。','#d9a066',8],
+['土星',9.58,29.46,'類木行星（氣態巨行星）','擁有最明顯的行星環，平均密度比水還小，公轉一圈約 29.5 年。','#e6cf8f',7],
+['天王星',19.2,84,'冰巨行星','自轉軸幾乎躺平，像在軌道上「滾動」，公轉一圈約 84 年。','#8fd3d9',5.5],
+['海王星',30.07,164.8,'冰巨行星','最遠的行星，大氣中有強風與暗斑，公轉一圈約 165 年。','#5a73e0',5.5]],
+BELT=['小行星帶',2.7,0,'小行星帶','位在火星與木星軌道之間，有大量的岩石與金屬碎塊，是太陽系形成時沒能聚成行星的殘留物。'],
+AC=[['恆星','自己會發光的天體，靠核融合產生能量。太陽是離我們最近的恆星。'],['行星','繞著恆星公轉、近似球形，並且清除了軌道附近其他天體的天體。太陽系有 8 顆。'],['矮行星','近似球形，但沒有清除軌道附近的其他天體，例如冥王星、穀神星。'],['衛星','繞著行星公轉的天體，例如月球繞著地球。'],['小行星與彗星','小行星多為岩石，集中在小行星帶；彗星由冰與塵埃組成，靠近太陽時會長出彗尾。'],['行星的分類','水、金、地、火是體積小、密度大的岩質行星；木星、土星是氣態巨行星；天王星、海王星是冰巨行星。'],['天文單位 AU','地球到太陽的平均距離，約 1.5 億公里，常用來量太陽系內的距離。'],['光年','光在真空中走一年的距離，約 9.46 兆公里。它是距離單位，不是時間單位。'],['自轉與公轉','自轉是繞自己的軸轉動，造成晝夜；公轉是繞中心天體運行，配合地軸傾斜形成四季。'],['太陽系的形成','約 46 億年前，一團氣體與塵埃的星雲收縮，中心形成太陽，周圍的物質逐漸聚成行星。']],
+AN=[['geo_kepler1','克卜勒第一定律','行星繞太陽是橢圓'],['geo_kepler2','克卜勒第二定律','近日點跑得快'],['geo_kepler','克卜勒第三定律','T² ∝ a³'],['geo_moon','月相','月球繞地球一圈'],['geo_season','四季','地軸傾斜與公轉'],['geo_rot','晝夜','地球自轉'],['geo_tide','潮汐','一天兩次高潮'],['geo_eclipse','日食與月食','為什麼不是每個月都發生'],['geo_celestial','天球模型','星星為什麼東升西落']],AW=[['geo_atmos','大氣分層','溫度與氣壓隨高度變化'],['geo_wind','風的形成','氣壓梯度力與柯氏力如何共同影響風向'],['geo_front','鋒面形成','冷鋒、暖鋒、滯留鋒']];
+let aId=0,aSel=3;const aR=a=>18+29*Math.sqrt(a);
+function stopAstro(){cancelAnimationFrame(aId)}
+function startAstro(){stopAstro();const svg=document.getElementById('amap'),sl=document.getElementById('asp'),sv=document.getElementById('asv'),inf=document.getElementById('ainfo'),pb=document.getElementById('apb'),spd=[.05,.15,.5,2],rm=matchMedia('(prefers-reduced-motion: reduce)').matches,all2=PL.concat([BELT]);let aT=0,last=0;
+ const btn=()=>{pb.innerHTML=all2.map((p,i)=>`<button type='button' class='chip' data-i='${i}' aria-pressed='${i==aSel}'>${p[0]}</button>`).join('')},info=()=>{const p=all2[aSel];inf.innerHTML=`<b>${p[0]}</b>　${p[3]}<br>${p[1]?`距太陽約 ${p[1]} AU${p[2]?`，公轉約 ${p[2]} 年`:''}<br>`:''}${p[4]}`},sel=i=>{aSel=i;btn();info()};
+ document.getElementById('acon').innerHTML=AC.map(([t,d])=>`<div class='acard'><b>${t}</b><p>${d}</p></div>`).join('');
+ document.getElementById('aanim').innerHTML=AN.map(([id,t,d])=>`<a class='zone' href='#demo-${id}-s'><h2>${t}</h2><p>${d}</p></a>`).join('');
+ document.getElementById('aweather').innerHTML=AW.map(([id,t,d])=>`<a class='zone' href='#demo-${id}-s'><h2>${t}</h2><p>${d}</p></a>`).join('');const sp=()=>{sv.textContent=`1 秒 ≈ ${spd[sl.value]} 年`};sl.oninput=sp;sp();btn();info();
+ svg.onclick=e=>{const t=e.target.closest('[data-i]');if(t)sel(+t.dataset.i)};pb.onclick=e=>{const t=e.target.closest('[data-i]');if(t)sel(+t.dataset.i)};
+ const fr=ts=>{const dt=Math.min(.05,(ts-last)/1000||0);last=ts;if(!rm)aT+=dt*spd[sl.value];let o='';
+  for(let i=1;i<PL.length;i++)o+=`<circle cx='180' cy='180' r='${aR(PL[i][1])}' fill='none' class='s' style='opacity:.3'/>`;
+  o+=`<circle cx='180' cy='180' r='${aR(2.7)}' fill='none' stroke-dasharray='1 3' data-i='9' style='stroke:var(--mut);stroke-width:6;opacity:.5'/><circle cx='180' cy='180' r='11' style='fill:#f2b632' data-i='0'/>`;
+  if(aSel==0)o+=`<circle cx='180' cy='180' r='16' fill='none' class='f'/>`;if(aSel==9)o+=`<circle cx='180' cy='180' r='${aR(2.7)}' fill='none' class='f' style='opacity:.5'/>`;
+  for(let i=1;i<PL.length;i++){const p=PL[i],r=aR(p[1]),a=2*Math.PI*aT/p[2]+i*1.7,x=(180+r*Math.cos(a)).toFixed(1),y=(180+r*Math.sin(a)).toFixed(1);o+=`<circle cx='${x}' cy='${y}' r='${p[6]}' style='fill:${p[5]}' data-i='${i}'/><circle cx='${x}' cy='${y}' r='11' fill='transparent' data-i='${i}'/>`+(aSel==i?`<circle cx='${x}' cy='${y}' r='${p[6]+4}' fill='none' class='f'/><text x='${+x+10}' y='${+y-8}' class='t'>${p[0]}</text>`:'')}
+  svg.innerHTML=o;aId=requestAnimationFrame(fr)};aId=requestAnimationFrame(fr)}
+
+function stop(){if(run){cancelAnimationFrame(run.id);if(run.io)run.io.disconnect();run=null}}
+const SCENE_META={
+push:['受力與加速度','推力、摩擦力與合力','觀察推力是否足以克服摩擦力；質量改變時，加速度也會跟著改變。'],
+elev:['電梯受力','支持力與表觀重量','比較電梯向上、向下加速時，體重計讀數如何改變。'],
+brake:['煞車與動能','摩擦力讓車輛減速','觀察速度逐漸下降、煞車距離，以及動能如何減少。'],
+incline:['斜面受力','重力分力與摩擦力','改變斜面角度和摩擦係數，觀察物體何時開始下滑。'],
+proj:['斜拋運動','水平與鉛直分量','觀察拋體軌跡、瞬時速度方向，以及重力造成的垂直加速度。'],
+spring:['彈簧與簡諧運動','位移與回復力','觀察彈簧來回振動，並比較位移和彈力方向。'],
+pend:['單擺運動','擺角、擺長與張力','觀察擺錘的往返運動，以及擺長對週期的影響。'],
+unit:['單位圓與三角函數','角度、正弦與餘弦','旋轉半徑同步形成 sin 與 cos，並呈現平方和恆等於 1。'],
+quad:['二次函數','拋物線與判別式','調整係數，觀察開口、頂點與 x 軸交點如何改變。'],
+deriv:['導數與切線','割線逐漸接近切線','讓 h 逐漸縮小，觀察割線斜率如何逼近切線斜率。'],
+integ:['定積分','黎曼和逼近曲線面積','增加長方形數量，觀察面積近似值逐漸接近定積分。'],
+pyth:['畢氏定理','直角三角形與平方面積','調整兩股長，直接比較兩個小正方形面積和斜邊平方。']
+};
+Object.assign(SCENE_META,{kepler1:['克卜勒第一定律','橢圓軌道與焦點','調整離心率，觀察太陽在焦點上，以及 r₁ + r₂ 永遠是定值。'],kepler2:['克卜勒第二定律','等面積定律','比較近日點與遠日點，相同時間掃過的面積一樣大。'],kepler3:['克卜勒第三定律','週期平方與半長軸立方','調整軌道大小，觀察公轉週期如何跟著改變。'],moon:['月相','月球繞地球','從上方看月球的位置，同時看地球上看到的月相。'],season:['四季','地軸傾斜與公轉','地軸方向不變，地球繞太陽公轉，造成日照與季節變化。'],rot:['晝夜','地球自轉','觀察地面上的人如何經過白天、日落、黑夜與日出。'],tide:['潮汐','月球引力與自轉','地球自轉一圈，同一地點會經過兩次高潮與兩次低潮。']});
+Object.assign(GR,{geo_eclipse:'國三',geo_celestial:'高二',geo_atmos:'國二',geo_wind:'國二',geo_front:'國二'});
+D.push(
+{id:'geo_eclipse',subj:'地科',lv:'中等',name:'日食與月食',tex:r`i\approx 5^\circ`,sym:[[r`i`,'月球軌道面與黃道面（地球公轉軌道面）的夾角，約 5°'],[r`\Omega`,'交點：兩個軌道面相交的點。新月或滿月接近交點時，才會發生日食或月食']],use:[['日食','新月時，月球擋在太陽與地球之間，月影落在地球上'],['月食','滿月時，地球在太陽與月球之間，月球進入地球的影子']]},
+{id:'geo_celestial',subj:'地科',lv:'中等',name:'天球與星體高度',tex:r`h_{max}=90^\circ-|\varphi-\delta|`,sym:[[r`h_{max}`,'星體經過正南方（中天）時的最大高度'],[r`\varphi`,'觀測者的緯度'],[r`\delta`,'天體的赤緯，相當於天球上的緯度']],use:[['北極星','北極星赤緯接近 90°，它的高度約等於觀測地的緯度'],['星星升落','赤緯和緯度決定星星每天在天空走多高、會不會落下']]},
+{id:'geo_atmos',subj:'地科',lv:'基礎',name:'大氣分層與氣壓',tex:r`p\approx p_0\,e^{-h/H}`,sym:[[r`p`,'高度 h 處的氣壓'],[r`p_0`,'海平面氣壓，約 1013 hPa'],[r`H`,'比例高度，約 7 到 8 km'],[r`h`,'離海平面的高度']],use:[['登山與飛行','愈高氣壓愈低，所以高山上空氣稀薄、飛機座艙要加壓'],['天氣預報','天氣現象主要發生在對流層，氣象氣球會上升測量各層氣壓與溫度']]},
+{id:'geo_wind',subj:'地科',lv:'中等',name:'風的形成：氣壓梯度力與柯氏力',tex:r`\vec a_{PGF}=-\frac{1}{\rho}\nabla p`,sym:[[r`\vec a_{PGF}`,'氣壓梯度力造成的加速度方向，垂直等壓線，由高壓指向低壓'],[r`\rho`,'空氣密度'],[r`\nabla p`,'氣壓梯度；等壓線越密，氣壓變化通常越快'],[r`\vec a_C`,'柯氏力造成的偏轉：北半球偏向運動方向右側，南半球偏向左側']],use:[['氣壓梯度力','空氣受到由高壓往低壓的推動，先產生運動'],['柯氏力','地球自轉造成運動方向偏轉；理想狀態下，柯氏力可與氣壓梯度力平衡，使風沿等壓線吹']]},
+{id:'geo_front',subj:'地科',lv:'基礎',name:'鋒面（冷鋒、暖鋒、滯留鋒）',tex:r`\Delta T=T_{warm}-T_{cold}`,sym:[[r`\Delta T`,'兩個氣團的溫度差，差愈大，鋒面愈明顯'],[r`T_{warm},\ T_{cold}`,'暖氣團與冷氣團的溫度']],use:[['天氣變化','冷鋒帶來短暫強降雨，暖鋒帶來大範圍連綿細雨'],['梅雨','春夏之交，台灣附近的滯留鋒面造成連續陰雨']]}
+);
+Object.assign(DM,{'geo_eclipse-s':['eclipse'],'geo_celestial-s':['celest'],'geo_atmos-s':['atmos'],'geo_wind-s':['wind'],'geo_front-s':['front']});
+const AT=h=>h<11?15-6.5*h:h<20?-56.5:h<32?-56.5+(h-20):h<47?-44.5+2.8*(h-32):h<51?-2.5:h<71?-2.5-2.8*(h-51):h<85?-58.5-2*(h-71):-86.5+Math.min(60,(h-85)*3);
+const cloud=(x,y,z)=>`<g transform='translate(${x} ${y}) scale(${z})' style='fill:var(--panel);stroke:var(--ink);stroke-width:1.2'><circle cx='0' cy='0' r='9'/><circle cx='11' cy='-4' r='11'/><circle cx='24' cy='0' r='9'/></g>`;
+Object.assign(SC,{
+eclipse:{ctl:[['i','月球軌道傾角（°）',0,6,.5,5],['sp','速度',1,6,1,3]],
+ro:p=>p.i==0?'傾角 = 0 時，月球軌道和地球公轉軌道在同一平面，每個新月都會發生日食、每個滿月都會發生月食。':`月球軌道面和黃道面相差約 ${p.i}°，所以新月時月球通常偏上或偏下，月影沒有落在地球上。只有新月或滿月剛好接近交點（右圖曲線穿過 0°，落在紅色帶內）時，才會發生日食或月食。`,
+f:(p,s,dt)=>{s.t=(s.t||0)+dt*p.sp*.12;const m=s.t,ph=((m%1)+1)%1,psi=ph*2*Math.PI,om=m*.55,h=p.i*Math.sin(psi+om),nw=Math.min(ph,1-ph)<.03,fl=Math.abs(ph-.5)<.03,hit=(nw||fl)&&Math.abs(h)<1.3,ex=100,R=48,mx=ex-R*Math.cos(psi),my=95+R*Math.sin(psi),X=q=>205+100*q,Y=v=>95-9*v,st=hit&&nw?'日食！':hit&&fl?'月食！':nw?'新月，月影偏離，沒有日食':fl?'滿月，月球偏離影子，沒有月食':'';
+return `<circle cx='14' cy='95' r='9' style='fill:#f2b632'/><circle cx='${ex}' cy='95' r='${R}' class='s' stroke-dasharray='4 4'/><polygon points='${ex},88 ${ex},102 ${ex+75},95' style='fill:#000;opacity:.2'/><circle cx='${ex}' cy='95' r='7' style='fill:#4f8fd6'/>`+(hit&&nw?`<polygon points='${mx},${my-4} ${mx},${my+4} ${ex},95' style='fill:#000;opacity:.5'/>`:'')+`<circle cx='${mx}' cy='${my}' r='6' style='fill:${hit&&fl?'#b5503a':'#d9d4c3'};stroke:var(--ink)'/><rect x='205' y='${Y(1.3)}' width='100' height='${Y(-1.3)-Y(1.3)}' style='fill:var(--pen);opacity:.15'/>`+L(205,95,305,95)+`<polyline points='${pts(q=>[X(q),Y(p.i*Math.sin(2*Math.PI*q+om))],0,1,.02)}' class='c'/><line x1='${X(0)}' y1='30' x2='${X(0)}' y2='160' class='s' stroke-dasharray='3 4'/><line x1='${X(.5)}' y1='30' x2='${X(.5)}' y2='160' class='s' stroke-dasharray='3 4'/><circle cx='${X(ph)}' cy='${Y(h)}' r='5' style='fill:var(--pen)'/>`+T('新',X(0)-6,22)+T('滿',X(.5)-6,22)+T('離黃道面的高度',205,176)+T(st,6,184)}},
+celest:{ctl:[['phi','觀測者緯度 φ（°）',0,90,5,25],['dec','天體赤緯 δ（°）',-60,60,5,20]],
+ro:p=>`北極星的赤緯接近 90°，所以它的高度約等於觀測地的緯度。這顆星赤緯 δ = ${p.dec}°，在緯度 ${p.phi}° 經過正南方時的最大高度 = 90° − |φ − δ| = ${(90-Math.abs(p.phi-p.dec)).toFixed(0)}°。`+(p.dec>90-p.phi?'它永遠不會落到地平線下（拱極星）。':p.dec<p.phi-90?'它永遠不會升到地平線上。':'它每天由東邊升起、西邊落下。'),
+f:(p,s,dt)=>{s.t=(s.t||0)+dt*.1;const f=p.phi*Math.PI/180,d=p.dec*Math.PI/180,H=2*Math.PI*s.t,R=70,cx=110,cy=100,P=h=>[Math.sin(d)*Math.cos(f)-Math.cos(d)*Math.cos(h)*Math.sin(f),Math.sin(d)*Math.sin(f)+Math.cos(d)*Math.cos(h)*Math.cos(f)],[y,z]=P(H),alt=Math.asin(clamp(z,-1,1))*180/Math.PI,hrs=((H*12/Math.PI)%24+24)%24;
+return `<circle cx='${cx}' cy='${cy}' r='${R}' class='s'/>`+L(cx-R-12,cy,cx+R+12,cy)+`<line x1='${cx}' y1='${cy}' x2='${cx}' y2='${cy-R}' class='s' stroke-dasharray='3 4'/>`+L(cx+R*Math.sin(f),cy+R*Math.cos(f),cx-R*Math.sin(f),cy-R*Math.cos(f))+`<line x1='${cx}' y1='${cy}' x2='${cx+R*Math.cos(f)}' y2='${cy-R*Math.sin(f)}' class='f'/><polyline points='${pts(h=>{const q=P(h);return[cx+R*q[0],cy-R*q[1]]},0,6.3,.1)}' class='c' stroke-dasharray='2 3'/><circle cx='${cx+R*y}' cy='${cy-R*z}' r='6' style='fill:${z>0?'var(--pen)':'var(--line)'}'/>`+T('天頂',cx-14,cy-R-4)+T('北',cx+R+14,cy+6)+T('南',cx-R-30,cy+6)+T('北天極',cx+R*Math.cos(f)-12,cy-R*Math.sin(f)-8)+T(`高度 ${alt.toFixed(0)}°`,215,50)+T(z>0?'在地平線上':'在地平線下',215,76)+T(`時角 ${hrs.toFixed(1)} h`,215,102)+T(`δ = ${p.dec}°`,215,128)}},
+atmos:{ctl:[['sp','上升速度',1,6,1,3]],
+ro:()=>'愈往上，氣壓愈低（高度每升高約 5.5 km，氣壓約減半）。溫度卻不是一路下降：對流層隨高度下降、平流層因臭氧吸收紫外線而上升、中氣層再下降、增溫層又上升。天氣現象幾乎都發生在對流層。',
+f:(p,s,dt)=>{s.t=(s.t||0)+dt*p.sp*5;const h=s.t%105,Y=k=>170-1.5*k,X=t=>140+(t+90)*.75,tt=AT(h),pr=1013*Math.exp(-h/7.4),nm=h<12?'對流層':h<50?'平流層':h<85?'中氣層':'增溫層',B=[[0,12,'#4f8fd6','對流層',6],[12,50,'#8fd3d9','平流層',30],[50,85,'#e6cf8f','中氣層',66],[85,100,'#d2603a','增溫層',92]];
+return B.map(b=>`<rect x='20' y='${Y(b[1])}' width='50' height='${Y(b[0])-Y(b[1])}' style='fill:${b[2]};opacity:.3'/>`+T(b[3],74,Y(b[4])+5)).join('')+L(20,170,235,170)+`<polyline points='${pts(k=>[X(AT(k)),Y(k)],0,100,1)}' class='c'/><line x1='20' y1='${Y(h)}' x2='${X(tt)}' y2='${Y(h)}' class='s' stroke-dasharray='3 4'/><circle cx='45' cy='${Y(h)}' r='6' style='fill:var(--ink)'/><circle cx='${X(tt)}' cy='${Y(h)}' r='5' style='fill:var(--pen)'/>`+T(nm,240,40)+T(`${h.toFixed(0)} km`,240,80)+T(`${tt.toFixed(0)}°C`,240,110)+T(`${pr<10?pr.toFixed(2):pr.toFixed(0)} hPa`,240,140)}},
+wind:{ctl:[['hem','半球：1 北半球　2 南半球',1,2,1,1],['sp','風速',1,6,1,3]],
+ro:p=>p.hem==1?'氣壓梯度力先把空氣由高壓推向低壓；空氣開始運動後，北半球的柯氏力會使它偏向運動方向右側。理想化平衡時，柯氏力與氣壓梯度力方向相反，風大致沿等壓線吹。':'氣壓梯度力先把空氣由高壓推向低壓；空氣開始運動後，南半球的柯氏力會使它偏向運動方向左側。理想化平衡時，柯氏力與氣壓梯度力方向相反，風大致沿等壓線吹。',
+f:(p,s,dt)=>{s.t=(s.t||0)+dt*p.sp*.18;const north=p.hem==1,sgn=north?1:-1,ang=Math.min(1.05,s.t),x=90+Math.cos(ang)*65,y=95+sgn*Math.sin(ang)*48,fx=180,fy=95;return `<rect x='20' y='25' width='280' height='140' rx='8' style='fill:var(--grid);opacity:.35'/>`+`<g stroke='var(--line)' stroke-width='1.4' stroke-dasharray='5 4'><line x1='45' y1='35' x2='45' y2='155'/><line x1='90' y1='35' x2='90' y2='155'/><line x1='135' y1='35' x2='135' y2='155'/><line x1='180' y1='35' x2='180' y2='155'/></g>`+T('高壓 H',30,18)+T('低壓 L',260,18)+`<circle cx='45' cy='95' r='13' style='fill:#d2603a;opacity:.8'/>`+`<circle cx='275' cy='95' r='13' style='fill:#4f8fd6;opacity:.85'/>`+L(62,95,248,95)+T('氣壓梯度力 PGF',115,82)+`<path d='M240 90L250 95L240 100' fill='none' stroke='var(--pen)' stroke-width='2'/>`+`<path d='M90 95 Q${x} ${y} ${x+28} ${y+sgn*7}' fill='none' stroke='#d2603a' stroke-width='3'/>`+`<circle cx='${x}' cy='${y}' r='5' style='fill:var(--pen)'/>`+L(x,y,x-38,y+sgn*12)+T('柯氏力',x-55,y+sgn*18)+T(north?'北半球：向運動方向右偏':'南半球：向運動方向左偏',20,184)+T('示意：忽略摩擦力與其他局部效應',20,202)}} ,
+front:{ctl:[['k','類型：1 冷鋒　2 暖鋒　3 滯留鋒',1,3,1,1],['sp','速度',1,6,1,3]],
+ro:p=>['冷鋒：冷氣團主動推進，迅速插入暖空氣下方，把暖空氣急速抬升，形成高聳的積雨雲，帶來短時間的強降雨，過境後氣溫下降。','暖鋒：暖氣團主動爬升到冷空氣上方，坡度平緩，形成大範圍的層狀雲，降雨範圍廣、雨勢較小、持續時間長，過境後氣溫上升。','滯留鋒：冷、暖氣團勢力相當，鋒面幾乎不移動，在同一地區造成連續多日的陰雨。台灣春夏之交的梅雨，就是滯留鋒面造成的。'][p.k-1],
+f:(p,s,dt)=>{s.t=(s.t||0)+dt*p.sp*.07;const k=p.k,g=165,xf=k==3?150:50+160*(s.t%1),cold=k==1?[[10,g],[xf,g],[xf-45,38],[10,38]]:k==2?[[xf,g],[310,g],[310,120],[xf+170,120]]:[[10,g],[150,g],[95,50],[10,50]],yb=x=>k==2?g-(x-xf)*(g-120)/170:g,dr=(x0,x1,y0,n)=>{let o='';for(let i=0;i<n;i++){const x=x0+(x1-x0)*((i*.618)%1),y=y0+((s.t*6+i*.37)%1)*(g-y0-6);o+=`<line x1='${x}' y1='${y}' x2='${x-2}' y2='${y+6}' style='stroke:var(--pen);stroke-width:1.6'/>`}return o};let cl='',rn='';
+if(k==1){cl=cloud(xf-30,96,1.2)+cloud(xf-24,66,1.1)+cloud(xf-16,42,1);rn=dr(xf-12,xf+30,100,10)}else if(k==2){for(let j=0;j<4;j++){const x=xf+20+j*38;cl+=cloud(x,yb(x)-20,.8)}rn=dr(xf+5,xf+140,115,8)}else{cl=cloud(95,70,1)+cloud(140,100,1)+cloud(175,125,.9);rn=dr(90,190,125,6)}
+return `<rect x='10' y='20' width='300' height='${g-20}' style='fill:#d2603a;opacity:.1'/><polygon points='${cold.map(q=>q.join(',')).join(' ')}' style='fill:#5a73e0;opacity:.3'/><rect x='10' y='${g}' width='300' height='20' style='fill:var(--grid)'/>`+L(10,g,310,g)+cl+rn+(k<3?A(20,100,58,100,'',0,0):'')+T(k==1?'冷鋒':k==2?'暖鋒':'滯留鋒',6,18)+T(k==2?'暖氣團':'冷氣團',k==2?14:14,k==2?60:120)+T(k==2?'冷氣團':'暖氣團',k==2?240:230,k==2?150:60)}}
+});
+Object.assign(SCENE_META,{eclipse:['日食與月食','軌道傾角與交點','調整月球軌道傾角，觀察為什麼不是每個新月、滿月都有日食、月食。'],celest:['天球模型','赤緯、緯度與日週運動','改變緯度和赤緯，觀察星星的軌跡、最大高度與升落。'],atmos:['大氣分層','溫度與氣壓隨高度的變化','氣球上升，觀察溫度和氣壓在各層怎麼變。'],wind:['風的形成','氣壓梯度力與柯氏力','觀察空氣由高壓往低壓移動，以及南北半球的偏轉方向。'],front:['鋒面形成','冷鋒、暖鋒與滯留鋒','觀察兩種氣團相遇時，雲和雨如何形成。']});
+function showDemo(id,i){
+ const key=id+'-'+i,k=DM[key],d=D.find(x=>x.id==id);
+ if(!k||!d||(run&&run.key==key))return;
+ stop();const sc=SC[k[0]],P={};sc.ctl.forEach(c=>P[c[0]]=c[5]);Object.assign(P,k[1]||{});
+ const el=document.getElementById('detail'),u=(U[id]&&U[id][i])||[d.name,'調整參數，觀察圖形與數值的變化。'];
+ const meta=SCENE_META[k[0]]||['互動圖解','公式動態示意','調整參數，觀察公式中的變數如何影響結果。'];
+ el.innerHTML=`<a href='#' class='back' id='bk'>← 回到公式</a><div class='demo-head'><div><span class='demo-kicker'>${meta[0]}</span><h2 style='margin-top:8px'>${esc(u[0])}</h2><p class='demo-lead'>${esc(meta[2])}</p></div></div><p class='mut'>${esc(u[1])}</p><div class='fm'>$$${esc(d.tex)}$$</div><div class='demo-stage' data-scene='${k[0]}'><svg id='sim' viewBox='0 0 320 190' role='img' aria-label='${esc(meta[1])}'></svg></div>${id==='geo_moon'?`<div class="astro-explain"><section><h3>① 太陽光照亮月球的一半</h3><svg viewBox="0 0 300 125"><circle cx="35" cy="58" r="22" fill="#f4c84c"/><g stroke="#f4c84c" stroke-width="2"><path d="M65 58H112M65 48L112 48M65 68L112 68"/></g><circle cx="150" cy="58" r="28" fill="#303b4b"/><path d="M150 30 A28 28 0 0 1 150 86 Z" fill="#f3edcf"/><path d="M150 58H262" stroke="#4f8fd6" stroke-dasharray="4 4"/><circle cx="262" cy="58" r="15" fill="#4f8fd6"/><text x="18" y="105" fill="currentColor" font-size="11">太陽</text><text x="127" y="105" fill="currentColor" font-size="11">月球</text><text x="245" y="105" fill="currentColor" font-size="11">地球</text></svg><p>月球亮的一半始終朝向太陽；月球位置改變，地球看到的亮面比例也跟著變。</p></section><section><h3>② 從地球看見的月相順序</h3><svg viewBox="0 0 300 125"><g fill="#303b4b" stroke="#aab4c3"><circle cx="32" cy="35" r="15"/><circle cx="110" cy="35" r="15"/><circle cx="188" cy="35" r="15"/><circle cx="266" cy="35" r="15"/></g><g fill="#f3edcf"><path d="M32 20A15 15 0 0 1 32 50Z"/><path d="M110 20A15 15 0 0 1 110 50Z"/><path d="M173 35A15 15 0 0 0 203 35Z"/><circle cx="266" cy="35" r="15"/></g><g fill="currentColor" font-size="11" text-anchor="middle"><text x="32" y="75">眉月</text><text x="110" y="75">上弦</text><text x="188" y="75">滿月前</text><text x="266" y="75">滿月</text><text x="150" y="105">再繼續：虧凸 → 下弦 → 殘月 → 新月</text></g></svg><p>新月時幾乎看不到亮面；上弦約看到右半亮；滿月整面亮；下弦約看到左半亮。</p></section></div>`:''}${id==='geo_eclipse'?`<div class="astro-explain"><section><h3>日食：新月，月球在中間</h3><svg viewBox="0 0 300 120"><circle cx="35" cy="48" r="23" fill="#f4c84c"/><path d="M60 48L198 31L198 65Z" fill="#444" opacity=".2"/><circle cx="150" cy="48" r="9" fill="#c8cbd1" stroke="#333"/><circle cx="258" cy="48" r="17" fill="#4f8fd6"/><path d="M159 44L240 47L240 51L159 52Z" fill="#26364c" opacity=".7"/><g fill="currentColor" font-size="11" text-anchor="middle"><text x="35" y="91">太陽</text><text x="150" y="91">月球</text><text x="258" y="91">地球</text></g></svg><p>排列：太陽—月球—地球。月球影子落到地球上，地球上特定區域的人看到日食。</p></section><section><h3>月食：滿月，地球在中間</h3><svg viewBox="0 0 300 120"><circle cx="35" cy="48" r="23" fill="#f4c84c"/><path d="M60 48L224 28L224 68Z" fill="#444" opacity=".22"/><circle cx="150" cy="48" r="17" fill="#4f8fd6"/><circle cx="258" cy="48" r="9" fill="#c8cbd1" stroke="#333"/><path d="M168 44L240 47L240 51L168 52Z" fill="#26364c" opacity=".7"/><g fill="currentColor" font-size="11" text-anchor="middle"><text x="35" y="91">太陽</text><text x="150" y="91">地球</text><text x="258" y="91">月球</text></g></svg><p>排列：太陽—地球—月球。月球進入地球影子，整個夜半球有機會看到月食。</p></section><section><h3>為什麼不是每個月都有食？</h3><p>月球軌道相對地球公轉軌道傾斜約 5°。多數新月、滿月時，三者沒有精準排成一線；接近軌道交點時才可能發生日食或月食。</p></section></div>`:''}<div class='demo-controls'>`+sc.ctl.map(c=>`<div class='demo-control'><label for='c-${c[0]}'><span>${c[1]}</span><b id='v-${c[0]}'>${P[c[0]]}</b></label><input type='range' id='c-${c[0]}' min='${c[2]}' max='${c[3]}' step='${c[4]}' value='${P[c[0]]}'></div>`).join('')+`</div><div class='demo-readout' id='ro' aria-live='polite'></div><div class='demo-actions'><button type='button' class='demo-play' id='pl'></button><button type='button' class='demo-play' id='rp'>重播</button><label class='demo-speed'>速度 <select id='spd'><option value='.25'>0.25×</option><option value='.5'>0.5×</option><option value='1' selected>1×</option><option value='2'>2×</option></select></label><span class='demo-hint'>拖動滑桿可即時調整參數；暫停後仍可繼續調整。</span></div>`;
+ const svg=el.querySelector('#sim'),ro=el.querySelector('#ro'),pl=el.querySelector('#pl'),S={};
+ svg.innerHTML=MK+"<g id='scn'></g>";const gs=svg.querySelector('#scn');
+ let on=!matchMedia('(prefers-reduced-motion: reduce)').matches,last=0,sp=1,vis=true,dirty=true;
+ const upd=()=>{ro.textContent=sc.ro(P);pl.textContent=on?'暫停動畫':'播放動畫';pl.setAttribute('aria-pressed',String(on))};
+ el.querySelectorAll('input[type=range]').forEach(r=>r.oninput=()=>{const n=r.id.slice(2);P[n]=+r.value;el.querySelector('#v-'+n).textContent=r.value;upd();dirty=true});
+ pl.onclick=()=>{on=!on;last=0;upd()};
+ el.querySelector('#rp').onclick=()=>{Object.keys(S).forEach(k=>delete S[k]);on=true;last=0;upd();dirty=true};
+ el.querySelector('#spd').onchange=e=>{sp=+e.target.value};
+ upd();run={key,id:0};
+ if(window.IntersectionObserver){run.io=new IntersectionObserver(en=>{vis=en[0].isIntersecting});run.io.observe(svg)}
+ const fr=ts=>{if(!run||run.key!==key)return;const dt=Math.min(.04,(ts-last)/1000||0);last=ts;if(vis&&(on||dirty)){gs.innerHTML=sc.f(P,S,on?dt*sp:0);dirty=false}run.id=requestAnimationFrame(fr)};
+ run.id=requestAnimationFrame(fr);
+ ty(el);
+}
+const ZO={junior:['國一','國二','國三'],senior:['高一','高二','高三'],uni:['大學'],all:null},GO=['國一','國二','國三','高一','高二','高三','大學'];
+function show(v){view=v;document.getElementById('subjects').hidden=v!='subjects';document.getElementById('humanities').hidden=v!='humanities';document.getElementById('astro').hidden=v!='astro';document.getElementById('home').hidden=v!='home';document.getElementById('tbl').hidden=v!='tbl';document.querySelector('main').hidden=v!='app';document.getElementById('hm').hidden=v=='subjects';document.getElementById('prev').hidden=v=='subjects';if(v!='app')stop();if(v=='astro')startAstro();else stopAstro();if(v=='home')renderHome();if(v=='tbl')renderTbl()}
+function renderHome(){const Z=[['junior','國中區','國一到國三：最基礎、最常用的公式'],['senior','高中區','高一到高三：三角函數、數列、拋體、微積分入門'],['uni','大學區','大學：歐拉公式、簡諧運動等進階公式'],['all','不分區','所有公式放在一起，也包含你自己加入的公式']];
+ document.getElementById('zones').innerHTML=Z.map(([k,t,d])=>{const a=D.filter(x=>!ZO[k]||ZO[k].includes(GR[x.id])),c=l=>a.filter(x=>x.lv==l).length;return `<a class='zone' href='#zone-${k}'><h2>${t}</h2><p>${d}</p><p class='cnt'>共 ${a.length} 條：基礎 ${c('基礎')}、中等 ${c('中等')}、困難 ${c('困難')}</p></a>`}).join('')}
+function renderTbl(){const o=x=>GO.indexOf(GR[x.id])<0?9:GO.indexOf(GR[x.id]),a=D.slice().sort((x,y)=>o(x)-o(y));
+ document.getElementById('tt').innerHTML=`<tr><th>公式名稱</th><th>公式</th></tr>`+a.map(d=>`<tr data-t='${esc(d.name+d.subj+(GR[d.id]||'自訂')).replace(/'/g,'&#39;')}'><td><a href='#open-${d.id}'>${esc(d.name)}</a></td><td>$${esc(d.tex)}$</td></tr>`).join('');
+ const q=document.getElementById('qs');q.oninput=()=>{const v=q.value.trim();document.querySelectorAll('#tt tr[data-t]').forEach(r=>r.hidden=!!v&&!r.dataset.t.includes(v))};q.oninput();ty(document.getElementById('tbl'))}
+function route(){const h=location.hash,z=/^#zone-(junior|senior|uni|all)$/.exec(h),o=/^#open-([a-z0-9_]+)$/.exec(h);
+ if(h=='#subjects'||h==''){show('subjects');return}
+ if(h=='#humanities'){show('humanities');return}
+ if(h=='#home'){show('home');return}
+ if(h=='#astro'){show('astro');return}
+ if(h=='#table'){show('tbl');return}
+ if(/^#demo-/.test(h)){if(/^#demo-geo_(kepler1|kepler2|kepler|moon|season|rot|tide|eclipse|celestial|atmos|wind|front)-/.test(h))ZH='#astro';show('app');route0();return}
+ if(z||o){const k=z?z[1]:'all';
+  if(view!='app'||k!=curZone||o){ZN=ZO[k];ZH='#zone-'+k;curZone=k;S='全部';V='全部';GD='全部'}
+  show('app');stop();if(o&&D.some(x=>x.id==o[1])){cur=o[1];TB='g'}
+  const hideFilters=!!o;
+  document.getElementById('cs').hidden=hideFilters;
+  document.getElementById('cl').hidden=hideFilters;
+  document.getElementById('cg').hidden=hideFilters;
+  chips();list();const it=document.querySelector('#list .item');if(it&&!document.querySelector('#list .item[aria-current=true]')){cur=it.dataset.id;list()}
+  detail();return}
+ show('home')}
+function route0(){const m=/^#demo-([a-z0-9_]+)-(\d|s)$/.exec(location.hash);if(m&&DM[m[1]+'-'+m[2]]){cur=m[1];TB=m[2]=='s'?'g':'u';list();showDemo(m[1],m[2]=='s'?'s':+m[2])}else if(run){stop();detail()}}
+const LC={基礎:'ok',中等:'mid',困難:'hard'};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const ty=e=>{try{window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([e]).catch(()=>{})}catch(_){}};
+function chips(){
+ const mk=(t,a,v,k)=>`<b>${t}</b>`+a.map(x=>`<button type="button" class="chip" data-k="${k}" data-v="${x}" aria-pressed="${x==v}">${x}</button>`).join('');
+ cs.innerHTML=mk('科目',['全部','物理','數學','地科','自訂'],S,'s');
+ cl.innerHTML=mk('難易度',['全部','基礎','中等','困難'],V,'v');
+ cg.innerHTML=mk('年級',['全部',...(ZN||GO)],GD,'g');
+}
+function list(){
+ const a=D.filter(d=>(S=='全部'||d.subj==S)&&(V=='全部'||d.lv==V)&&(GD=='全部'||GR[d.id]==GD)&&(!ZN||ZN.includes(GR[d.id])));
+ document.getElementById('list').innerHTML=a.map(d=>`<button type="button" class="item" data-id="${d.id}" aria-current="${d.id==cur}"><span>${d.name}</span><em class='lv ${LC[d.lv]||'ok'}'>${GR[d.id]||'自訂'}・${d.lv}</em></button>`).join('')||'<p class="mut">沒有符合的公式，換個篩選看看。</p>';
+}
+function detail(){
+ const d=D.find(x=>x.id==cur);const el=document.getElementById('detail');
+ if(!d){el.innerHTML='<p class="mut">從左邊選一條公式。</p>';return}
+ const sy=d.sym.map(([s,t])=>`<div class="sym"><span class="s1">$${esc(s)}$</span><i class="br"></i><span class="d">${esc(t)}</span></div>`).join('');
+ el.innerHTML=`<h2>${esc(d.name)}</h2><div class="fm">$$${esc(d.tex)}$$</div>`+`<div class="tabs" role="tablist">`+[['g','圖解與符號'],['u','用在哪裡']].map(([k,t])=>`<button type="button" role="tab" class="tab" data-tab="${k}" aria-selected="${TB==k}">${t}</button>`).join('')+'</div><div role="tabpanel">'+(TB=='g'?(DM[d.id+'-s']?`<a class='use go' href='#demo-${d.id}-s'><b>▶ 看動畫演示</b>拖動滑桿，看力和結果怎麼變</a>`:'')+(d.g?`<figure>${G[d.g]}</figure>`:'')+(sy?`<h3>符號說明</h3>${sy}`:'<p class="mut">這條公式還沒有符號說明。</p>'):((d.use||U[d.id]||[]).map(([a,b],i)=>DM[d.id+'-'+i]?`<a class='use go' href='#demo-${d.id}-${i}'><b>${esc(a)}　▶ 看動畫</b>${esc(b)}</a>`:`<div class='use'><b>${esc(a)}</b>${esc(b)}</div>`).join('')||'<p class="mut">這條公式還沒有寫用在哪裡。</p>'))+'</div>';
+ ty(el);
+}
+function all(){chips();list();detail()}
+document.getElementById('prev').addEventListener('click',()=>{if(history.length>1){history.back()}else{location.hash='#subjects'}});
+document.addEventListener('click',e=>{
+ const c=e.target.closest('.chip'),i=e.target.closest('.item'),t=e.target.closest('.tab');
+ if(c){({s:()=>S=c.dataset.v,v:()=>V=c.dataset.v,g:()=>GD=c.dataset.v})[c.dataset.k]();chips();list()}
+ if(i){stop();if(location.hash!=ZH)location.hash=ZH;cur=i.dataset.id;list();detail()}
+ if(t){TB=t.dataset.tab;detail()}
+ const u=e.target.closest('.go'),b=e.target.closest('#bk');
+ if(u){e.preventDefault();location.hash=u.getAttribute('href').slice(1);route()}
+ if(b){e.preventDefault();location.hash=ZH;route()}
+});
+tx.addEventListener('input',()=>{pv.innerHTML=tx.value.trim()?'$$'+esc(tx.value)+'$$':'';ty(pv)});
+add.addEventListener('click',()=>{
+ if(!tx.value.trim()){tx.focus();return}
+ const sym=sy.value.split('\n').filter(l=>l.trim()).map(l=>{const k=l.indexOf('|');return k<0?[l.trim(),'']:[l.slice(0,k).trim(),l.slice(k+1).trim()]});
+ const id='c'+Date.now();
+ const use=uw.value.split('\n').filter(l=>l.trim()).map(l=>{const k=l.indexOf('|');return k<0?[l.trim(),'']:[l.slice(0,k).trim(),l.slice(k+1).trim()]});
+ D.push({id,subj:'自訂',lv:'自訂',name:nm.value.trim()||'我的公式',tex:tx.value.trim(),sym,use});
+ S='全部';V='全部';GD='全部';ZN=null;cur=id;nm.value=tx.value=sy.value=uw.value='';pv.innerHTML='';all();
+});
+all();
+addEventListener('hashchange',route);
+route();
+</script>
+
+<script>
+// Textbook-style lightweight celestial sphere. Canvas 2D only: no WebGL/CDN.
+(()=>{
+ const obs=new MutationObserver(()=>mount());obs.observe(document.documentElement,{childList:true,subtree:true});
+ function mount(){const stage=document.querySelector('.demo-stage[data-scene="celest"]');if(!stage||stage.dataset.lightSky==='v2')return;stage.dataset.lightSky='v2';
+  const old=stage.querySelector('svg');if(old)old.style.display='none';
+  const canvas=document.createElement('canvas');canvas.id='celestial-lite';canvas.setAttribute('aria-label','龍騰教材概念延伸：可旋轉的天球、天赤道、黃道與二分二至點');
+  const note=document.createElement('div');note.className='sky-lite-note';note.textContent='拖曳旋轉・滾輪縮放・雙擊復位｜天赤道：紅　黃道：黃　天球軸：藍';
+  const legend=document.createElement('div');legend.className='sky-lite-legend';legend.innerHTML='<span><i style="background:#ef7777"></i>天赤道</span><span><i style="background:#f4c84b"></i>黃道（傾斜約 23.5°）</span><span><i style="background:#70b9ff"></i>天球自轉軸</span><span><i style="background:#ffd76a"></i>太陽</span>';
+  stage.append(canvas,note,legend);const ctx=canvas.getContext('2d');if(!ctx){note.textContent='此瀏覽器不支援 Canvas，請更新瀏覽器。';return}
+  let yaw=-.58,pitch=.28,zoom=1,drag=null,raf=0,phi=25,dec=20,t=0,last=0;
+  const rad=x=>x*Math.PI/180;
+  function resize(){const w=Math.max(320,stage.clientWidth),h=Math.max(300,Math.min(500,w*.76)),d=Math.min(window.devicePixelRatio||1,1.35);canvas.width=w*d;canvas.height=h*d;canvas.style.width='100%';canvas.style.height=h+'px';ctx.setTransform(d,0,0,d,0,0)}
+  function rotate(v){let [x,y,z]=v;let a=x*Math.cos(yaw)-z*Math.sin(yaw),c=x*Math.sin(yaw)+z*Math.cos(yaw);let b=y*Math.cos(pitch)-c*Math.sin(pitch),d=y*Math.sin(pitch)+c*Math.cos(pitch);return[a,b,d]}
+  function project(v){let [x,y,z]=rotate(v),w=canvas.clientWidth,h=parseFloat(canvas.style.height)||340,k=Math.min(w,h)*.355*zoom/(1.9-z*.12);return[w/2+x*k,h/2-y*k,z]}
+  function path(points,color,width=1.5,dash=[]){ctx.beginPath();let pen=false;for(const v of points){const q=project(v);if(q[2]<-.98){pen=false;continue}if(!pen){ctx.moveTo(q[0],q[1]);pen=true}else ctx.lineTo(q[0],q[1])}ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([])}
+  function point(v,color,r=4,label='',dx=7,dy=-7){const q=project(v);ctx.beginPath();ctx.arc(q[0],q[1],r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();if(label){ctx.font='12px sans-serif';ctx.fillStyle='#f7fbff';ctx.shadowColor='#07172c';ctx.shadowBlur=4;ctx.fillText(label,q[0]+dx,q[1]+dy);ctx.shadowBlur=0}}
+  function greatCircle(normal,color,width=2,dash=[]){const n=normal,ref=Math.abs(n[1])<.9?[0,1,0]:[1,0,0];let u=[n[1]*ref[2]-n[2]*ref[1],n[2]*ref[0]-n[0]*ref[2],n[0]*ref[1]-n[1]*ref[0]],L=Math.hypot(...u);u=u.map(x=>x/L);let v=[n[1]*u[2]-n[2]*u[1],n[2]*u[0]-n[0]*u[2],n[0]*u[1]-n[1]*u[0]];let pts=[];for(let i=0;i<=240;i++){let a=i*Math.PI/120;pts.push(u.map((x,j)=>x*Math.cos(a)+v[j]*Math.sin(a)))}path(pts,color,width,dash)}
+  function draw(ts){if(!stage.isConnected){cancelAnimationFrame(raf);return}const dt=Math.min(.04,(ts-last)/1000||0);last=ts;t+=dt*.12;phi=+(document.getElementById('c-phi')?.value||25);dec=+(document.getElementById('c-dec')?.value||20);const w=canvas.clientWidth,h=parseFloat(canvas.style.height)||340,cx=w/2,cy=h/2,R=Math.min(w,h)*.30*zoom;ctx.clearRect(0,0,w,h);
+   // sphere body and subtle coordinate grid
+   const grad=ctx.createRadialGradient(cx-R*.35,cy-R*.4,2,cx,cy,R);grad.addColorStop(0,'#315f91');grad.addColorStop(.72,'#173d68');grad.addColorStop(1,'#0b2342');ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.fillStyle=grad;ctx.fill();ctx.strokeStyle='#a9c9e8';ctx.lineWidth=1.4;ctx.stroke();
+   for(let lat of [-60,-30,30,60]){let pts=[];for(let i=0;i<=180;i++){let a=i*Math.PI/90;pts.push([Math.cos(rad(lat))*Math.cos(a),Math.sin(rad(lat)),Math.cos(rad(lat))*Math.sin(a)])}path(pts,'#b5d0e8',.55,[2,5])}
+   // Earth-centred celestial sphere: equator plane and ecliptic plane differ by obliquity 23.5 degrees.
+   greatCircle([0,1,0],'#ef7777',3); // celestial equator
+   const ob=rad(23.5), eclipticNormal=[0,Math.cos(ob),-Math.sin(ob)];greatCircle(eclipticNormal,'#f4c84b',3);
+   // Celestial rotation axis and poles
+   path([[0,-1.35,0],[0,1.35,0]],'#70b9ff',2,[5,4]);point([0,1.28,0],'#70b9ff',4,'北天極',9,-8);point([0,-1.28,0],'#70b9ff',4,'南天極',9,14);
+   // Ecliptic poles (normal to ecliptic)
+   point(eclipticNormal,'#b7a4ff',3,'黃道北極',8,-8);point(eclipticNormal.map(x=>-x),'#b7a4ff',3,'黃道南極',8,14);
+   // Equinoxes: intersections of the two great circles; solstices are 90 degrees along ecliptic.
+   const eq=[1,0,0],aut=[-1,0,0],summer=[0,Math.sin(ob),Math.cos(ob)],winter=[0,-Math.sin(ob),-Math.cos(ob)];
+   point(eq,'#fff1b8',4,'春分點',8,-8);point(aut,'#fff1b8',4,'秋分點',8,15);point(summer,'#ffd27a',4,'夏至點',8,-8);point(winter,'#ffd27a',4,'冬至點',8,15);
+   // Sun moves on the ecliptic; slow motion illustrates annual apparent motion.
+   const a=t, sun=[Math.cos(a),Math.sin(a)*Math.sin(ob),Math.sin(a)*Math.cos(ob)];point(sun,'#ffd34e',7,'太陽（位於黃道上）',10,-10);
+   // Earth at the centre, with a small axis marker.
+   const q=project([0,0,0]);const er=Math.max(17,R*.105);const eg=ctx.createRadialGradient(q[0]-er*.3,q[1]-er*.35,1,q[0],q[1],er);eg.addColorStop(0,'#75c7a1');eg.addColorStop(.55,'#287e91');eg.addColorStop(1,'#123b64');ctx.beginPath();ctx.arc(q[0],q[1],er,0,Math.PI*2);ctx.fillStyle=eg;ctx.fill();ctx.strokeStyle='#e4f2ff';ctx.lineWidth=1;ctx.stroke();ctx.fillStyle='#fff';ctx.font='12px sans-serif';ctx.fillText('地球（天球中心）',q[0]+er+8,q[1]+4);
+   // Observer's selected star, with a simple latitude/declination cue from existing controls.
+   const d=rad(dec),p=rad(phi),H=t*1.5;const star=[Math.cos(d)*Math.sin(H),Math.sin(d)*Math.cos(p)+Math.cos(d)*Math.cos(H)*Math.sin(p),Math.sin(d)*Math.sin(p)-Math.cos(d)*Math.cos(H)*Math.cos(p)];point(star,'#ffffff',4,'觀測星體',8,-8);
+   ctx.fillStyle='#eaf4ff';ctx.font='12px sans-serif';ctx.fillText('地球位於天球中心；天赤道與黃道交於春分、秋分兩點。',14,h-16);
+   raf=requestAnimationFrame(draw)
+  }
+  canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!drag)return;let dx=e.clientX-drag[0],dy=e.clientY-drag[1];yaw-=dx*.007;pitch=Math.max(-1.25,Math.min(1.25,pitch+dy*.007));drag=[e.clientX,e.clientY]});canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.72,Math.min(1.5,zoom*(e.deltaY>0?.93:1.07)))},{passive:false});canvas.addEventListener('dblclick',()=>{yaw=-.58;pitch=.28;zoom=1});new ResizeObserver(resize).observe(stage);resize();raf=requestAnimationFrame(draw)
+ }
+})();
+</script>
+<style>
+.demo-stage[data-scene="celest"]{position:relative;background:#07172c;border-radius:16px;overflow:hidden;min-height:260px}
+#celestial-lite{display:block;width:100%;touch-action:none;cursor:grab}
+#celestial-lite:active{cursor:grabbing}
+.sky-lite-note{position:absolute;left:10px;bottom:38px;color:#e8f3ff;background:#102b48df;border:1px solid #7395b5;border-radius:18px;padding:6px 10px;font-size:11px;pointer-events:none}
+.sky-lite-legend{position:absolute;left:10px;bottom:7px;display:flex;flex-wrap:wrap;gap:6px 12px;color:#f0f6ff;background:#102b48df;border:1px solid #7395b5;border-radius:10px;padding:6px 9px;font-size:10px;pointer-events:none}.sky-lite-legend span{display:flex;align-items:center;gap:4px}.sky-lite-legend i{display:inline-block;width:13px;height:3px;border-radius:2px}
+.astro-explain{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}
+.astro-explain section{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--panel)}
+.astro-explain h3{margin:0 0 7px;font-size:1rem}.astro-explain p{margin:5px 0;font-size:.92rem}.astro-explain svg{width:100%;height:auto;display:block;max-height:145px}
+
+
+</body>
 </html>
